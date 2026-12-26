@@ -96,7 +96,7 @@ function Statistics() {
       <div className="flex flex-wrap gap-x-6">
         <a className="plot-jump" href="#grafico">
           <ChartNoAxesCombined size={18} aria-hidden />
-          {ui("Comparar líneas y áreas", "Compare lines and areas")} ↓
+          {ui("Comparar otro apellido con Villarino", "Compare your surname with Villarino")} ↓
         </a>
         <a className="plot-jump" href="#analisis">
           {ui("Análisis geográfico", "Geographic analysis")} ↓

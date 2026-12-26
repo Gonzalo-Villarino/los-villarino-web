@@ -88,9 +88,10 @@ export function SurnameComparison() {
           <Dialog.Close asChild>
             <Link
               to="/estadisticas"
+              hash="grafico"
               className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-teal hover:underline"
             >
-              {ui("Explorar gráficos por país", "Explore charts by country")}{" "}
+              {ui("Comparar otro apellido", "Compare your surname")}{" "}
               <ArrowRight size={16} aria-hidden />
             </Link>
           </Dialog.Close>

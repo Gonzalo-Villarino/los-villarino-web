@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SurnameExplorer } from "./SurnameExplorer";
 import { InteractiveGgplot } from "./InteractiveGgplot";
 import { Check } from "lucide-react";
 import { countryName } from "@/data";
@@ -22,7 +23,7 @@ export function SurnamePlot({ surname, initialPlace }: { surname: Surname; initi
     } else setActive(surnameKeys.filter((k) => active.includes(k) || k === key));
   };
   return (
-    <section className="stat-panel multi-plot" id="grafico" aria-labelledby="lines-heading">
+    <SurnameExplorer onStudy={(k) => setActive(["villarino", k])}>
       <div className="plot-header">
         <div>
           <div className="eyebrow">{ui("ggplot2 + Plotly · 2014", "ggplot2 + Plotly · 2014")}</div>
@@ -140,6 +141,6 @@ export function SurnamePlot({ surname, initialPlace }: { surname: Surname; initi
           </table>
         </div>
       </details>
-    </section>
+    </SurnameExplorer>
   );
 }

@@ -10,6 +10,12 @@ This bilingual web application lets readers inspect the evidence themselves. It 
 
 Designed and curated by [Gonzalo Hernan Villarino Pizarro, PhD](https://gonzalovillarino.com/). He led the research, interaction design and scientific interpretation, with AI-assisted development using Lovable and Codex.
 
+## Compare a surname with Villarino
+
+[Search 372,032 spellings](https://los-villarino.lovable.app/estadisticas?lang=en#grafico) across the censuses of Spain (2025), Brazil (2022) and the United States (2020). Visitors can inspect a pair of bars for each country, check the source spelling and download their comparison as CSV. Search runs locally in the browser.
+
+The [national data notes](analysis/surname-search.md) explain how to reproduce the index and interpret a missing bar. The [Python builder](analysis/build_surname_index.py) verifies all three input files. The [TypeScript lookup](src/lib/surnameLookup.ts) handles country-specific matching, including Spain’s distinction between Muñoz and Munoz.
+
 ## Reproducible data analysis
 
 [Open the interactive charts](https://los-villarino.lovable.app/estadisticas?lang=en#grafico) · [Download the frozen CSV](public/data/forebears-2014-v1.csv) · [Read the methods](analysis/README.md) · [Offline study bundle](public/data/forebears-2014-v1.zip)

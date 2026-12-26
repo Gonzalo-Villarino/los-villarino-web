@@ -594,3 +594,173 @@
     font-size: 0.75rem;
   }
 }
+
+.name-search {
+  background: linear-gradient(115deg, #e1f5f2, #edf1ff);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2rem 2rem;
+  align-items: center;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  border-radius: 1.35rem;
+  margin-bottom: 1.6rem;
+}
+.name-search .eyebrow {
+  color: #006861;
+  margin-bottom: 0.65rem;
+}
+.name-search label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.93rem;
+  margin-bottom: 0.4rem;
+}
+.name-search p {
+  max-width: 47ch;
+  color: #3d5360;
+}
+.lookup-input {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 1.1rem;
+  box-shadow:
+    0 0 0 1px #34467324,
+    0 4px 14px #20376808;
+  padding: 0.32rem;
+  gap: 0.5rem;
+}
+.lookup-input:focus-within {
+  box-shadow: 0 0 0 2px #1262c1;
+}
+.lookup-input svg {
+  margin-left: 0.65rem;
+  color: #435769;
+  flex: none;
+}
+.lookup-input input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 1.05rem;
+  border: 0;
+  outline: none;
+  background: transparent;
+}
+.lookup-input button {
+  padding: 0.6rem 1.1rem;
+  min-height: 44px;
+  border-radius: 0.85rem;
+  font-weight: 600;
+  background: #0065bb;
+  color: white;
+}
+.lookup-input button:disabled {
+  background: #536887;
+}
+.lookup-input button:enabled:hover {
+  background: #004f98;
+}
+.lookup-examples,
+.lookup-links,
+.lookup-links button,
+.national-chart th span {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lookup-examples {
+  font-size: 0.875rem;
+  color: #425462;
+  gap: 0.85rem;
+}
+.lookup-examples button,
+.lookup-links button,
+.national-chart small a {
+  color: #0056a1;
+  font-weight: 600;
+  min-height: 44px;
+}
+.lookup-examples button:hover,
+.lookup-links button:hover {
+  text-decoration: underline;
+}
+.lookup-links {
+  justify-content: space-between;
+  margin: -1rem 0 0.7rem;
+  font-size: 0.94rem;
+}
+.lookup-feedback {
+  margin: -0.75rem 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.8rem;
+  background: #fff4d9;
+  color: #6a4100;
+}
+.national-chart h3 {
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.national-chart table {
+  white-space: normal;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+.national-chart tbody :is(td, th) {
+  vertical-align: top;
+}
+.national-chart th:first-child {
+  width: 40%;
+}
+.national-chart small {
+  display: block;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+}
+.national-chart details p {
+  margin: 0.65rem 0;
+  max-width: 90ch;
+}
+@media (max-width: 850px) {
+  .name-search {
+    grid-template-columns: 1fr;
+    padding-bottom: 0.55rem;
+  }
+}
+@media (max-width: 540px) {
+  .name-search {
+    margin-inline: -0.55rem;
+  }
+  .lookup-input svg {
+    display: none;
+  }
+  .lookup-input input {
+    padding-left: 0.55rem;
+  }
+  .lookup-input button {
+    font-size: 0.9rem;
+    padding-inline: 0.7rem;
+  }
+  .lookup-examples {
+    column-gap: 0.57rem;
+    font-size: 0.82rem;
+  }
+  .national-chart table {
+    font-size: 0.84rem;
+  }
+  .national-chart :is(th, td) {
+    padding: 0.5rem 0.15rem;
+  }
+  .national-chart th:first-child {
+    width: 36%;
+  }
+  .national-chart .country-flag {
+    display: none;
+  }
+}

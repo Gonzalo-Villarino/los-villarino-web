@@ -4,17 +4,19 @@ import charts from "@/data/ggplot-2014-v1.json";
 import { countryName } from "@/data";
 import { type Surname, type Place } from "@/data/surnames";
 import { ink, places, placeCodes } from "@/lib/statistics";
+import { type Comparison, comparisonInk } from "@/lib/surnameLookup";
 import { useLang } from "@/lib/i18n";
 
 type Options = {
-  active: Surname[];
+  active?: Surname[];
+  comparison?: Comparison;
   log: boolean;
   bars: boolean;
-  select: (p: Place) => void;
+  select?: (p: Place) => void;
 };
 
 // Only load Plotly in the browser. Keep the HTML controls and data table usable independently.
-export function InteractiveGgplot({ active, log, bars, select }: Options) {
+export function InteractiveGgplot({ active, log, bars, select, comparison }: Options) {
   const { en, ui } = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const [error, setError] = useState(false);
@@ -25,49 +27,69 @@ export function InteractiveGgplot({ active, log, bars, select }: Options) {
     const compact = node.clientWidth < 500;
     let release: (() => void) | undefined;
     const format = new Intl.NumberFormat(en ? "en-US" : "es-CL").format;
-    const labels = places.map((p) => {
+    const axis = comparison ? comparison.rows.map((r) => r.source.place) : places;
+    const labels = axis.map((p) => {
       const name = p === "china" ? "China" : countryName(p);
       return typeof name === "string" ? name : name[en ? 1 : 0];
     });
     const listen = (event: Selection) => {
-      const p = places[event.points[0]?.pointNumber ?? -1];
-      if (p) select(p);
+      const p = axis[event.points[0]?.pointNumber ?? -1];
+      if (p) select?.(p);
     };
     void import("plotly.js-basic-dist-min")
       .then(async ({ default: Plotly }) => {
         if (stale) return;
-        const traces = (bars ? charts.bars : charts.lines)
-          .filter((t) => active.includes(t.name.toLowerCase() as Surname))
-          .map((t) => {
-            const key = t.name.toLowerCase() as Surname;
-            const text = t.y.map(
-              (n, i) => labels[i] + " · " + t.name + " <b>" + format(n) + "</b>",
-            );
-            return {
-              ...structuredClone(t),
-              customdata: text,
-              hovertemplate: "%{customdata}<extra></extra>",
-              ...(bars
-                ? {
-                    marker: { color: ink[key] },
-                    textposition: "none",
-                    opacity: 0.92,
-                  }
-                : {
-                    mode: "lines+markers",
-                    line: { color: ink[key], width: 2.6 },
-                    fill: "tozeroy",
-                    fillcolor: ink[key] + "18",
-                    hoveron: "points",
-                    marker: {
-                      size: compact ? 7 : 9,
-                      color: ink[key],
-                      line: { color: "white", width: 1.4 },
-                    },
-                  }),
-            };
-          });
-        const highest = Math.max(...traces.flatMap((t) => t.y));
+        const traces = comparison
+          ? [false, true].map((isOther) => {
+              const { rows, label } = comparison;
+              const name = isOther ? label : "Villarino";
+              const y = rows.map((row) => (isOther ? row.count : row.reference));
+              return {
+                name,
+                type: "bar",
+                x: rows.map((_, i) => i + 1),
+                y,
+                marker: { color: isOther ? comparisonInk : ink.villarino },
+                customdata: rows.map(({ key }, i) => {
+                  const n = y[i];
+                  if (n == null) return "";
+                  return (isOther ? key : "VILLARINO") + " <b>" + format(n) + "</b>";
+                }),
+                hovertemplate: "%{customdata}<extra></extra>",
+              };
+            })
+          : (bars ? charts.bars : charts.lines)
+              .filter((t) => active?.includes(t.name.toLowerCase() as Surname))
+              .map((t) => {
+                const key = t.name.toLowerCase() as Surname;
+                const text = t.y.map(
+                  (n, i) => labels[i] + " · " + t.name + " <b>" + format(n) + "</b>",
+                );
+                return {
+                  ...structuredClone(t),
+                  customdata: text,
+                  hovertemplate: "%{customdata}<extra></extra>",
+                  ...(bars
+                    ? {
+                        marker: { color: ink[key] },
+                        textposition: "none",
+                        opacity: 0.92,
+                      }
+                    : {
+                        mode: "lines+markers",
+                        line: { color: ink[key], width: 2.6 },
+                        fill: "tozeroy",
+                        fillcolor: ink[key] + "18",
+                        hoveron: "points",
+                        marker: {
+                          size: compact ? 7 : 9,
+                          color: ink[key],
+                          line: { color: "white", width: 1.4 },
+                        },
+                      }),
+                };
+              });
+        const highest = Math.max(...traces.flatMap((t) => t.y.map((value) => value ?? 0)));
         const powers = Math.floor(Math.log10(highest));
         const ticks = Array.from({ length: powers + 1 }, (_, i) => 10 ** i);
         const graph = await Plotly.newPlot(
@@ -90,12 +112,16 @@ export function InteractiveGgplot({ active, log, bars, select }: Options) {
             },
             xaxis: {
               tickmode: "array",
-              tickvals: places.map((_, i) => i + 1),
-              ticktext: places.map((p) => placeCodes[p]),
-              range: [0.5, 11.5],
+              tickvals: axis.map((_, i) => i + 1),
+              ticktext: axis.map((p, i) =>
+                comparison
+                  ? (compact ? placeCodes[p] : labels[i]) + " · " + comparison.rows[i]!.source.year
+                  : placeCodes[p],
+              ),
+              range: [0.5, axis.length + 0.5],
               fixedrange: true,
               showgrid: false,
-              tickangle: compact ? -50 : 0,
+              tickangle: compact && !comparison ? -50 : 0,
               zeroline: false,
             },
             yaxis: {
@@ -129,7 +155,7 @@ export function InteractiveGgplot({ active, log, bars, select }: Options) {
       stale = true;
       release?.();
     };
-  }, [active, log, bars, en, select]);
+  }, [active, log, bars, en, select, comparison]);
   return error ? (
     <p role="status">
       {ui("Consulta la tabla de datos debajo del gráfico.", "See the data table below the chart.")}

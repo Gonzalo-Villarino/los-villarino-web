@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CienciaRouteImport } from './routes/ciencia'
 import { Route as DocumentosRouteImport } from './routes/documentos'
+import { Route as EstadisticasRouteImport } from './routes/estadisticas'
 import { Route as SigloXxiRouteImport } from './routes/siglo-xxi'
 import { Route as PaisesIndexRouteImport } from './routes/paises/index'
 import { Route as PaisesSlugRouteImport } from './routes/paises/$slug'
@@ -29,6 +30,11 @@ const CienciaRoute = CienciaRouteImport.update({
 const DocumentosRoute = DocumentosRouteImport.update({
   id: '/documentos',
   path: '/documentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstadisticasRoute = EstadisticasRouteImport.update({
+  id: '/estadisticas',
+  path: '/estadisticas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SigloXxiRoute = SigloXxiRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ciencia': typeof CienciaRoute
   '/documentos': typeof DocumentosRoute
+  '/estadisticas': typeof EstadisticasRoute
   '/siglo-xxi': typeof SigloXxiRoute
   '/paises/$slug': typeof PaisesSlugRoute
   '/paises/': typeof PaisesIndexRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ciencia': typeof CienciaRoute
   '/documentos': typeof DocumentosRoute
+  '/estadisticas': typeof EstadisticasRoute
   '/siglo-xxi': typeof SigloXxiRoute
   '/paises/$slug': typeof PaisesSlugRoute
   '/paises': typeof PaisesIndexRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/ciencia': typeof CienciaRoute
   '/documentos': typeof DocumentosRoute
+  '/estadisticas': typeof EstadisticasRoute
   '/siglo-xxi': typeof SigloXxiRoute
   '/paises/$slug': typeof PaisesSlugRoute
   '/paises/': typeof PaisesIndexRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/ciencia'
     | '/documentos'
+    | '/estadisticas'
     | '/siglo-xxi'
     | '/paises/$slug'
     | '/paises/'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/ciencia'
     | '/documentos'
+    | '/estadisticas'
     | '/siglo-xxi'
     | '/paises/$slug'
     | '/paises'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/ciencia'
     | '/documentos'
+    | '/estadisticas'
     | '/siglo-xxi'
     | '/paises/$slug'
     | '/paises/'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CienciaRoute: typeof CienciaRoute
   DocumentosRoute: typeof DocumentosRoute
+  EstadisticasRoute: typeof EstadisticasRoute
   SigloXxiRoute: typeof SigloXxiRoute
   PaisesSlugRoute: typeof PaisesSlugRoute
   PaisesIndexRoute: typeof PaisesIndexRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/documentos'
       fullPath: '/documentos'
       preLoaderRoute: typeof DocumentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estadisticas': {
+      id: '/estadisticas'
+      path: '/estadisticas'
+      fullPath: '/estadisticas'
+      preLoaderRoute: typeof EstadisticasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/siglo-xxi': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CienciaRoute: CienciaRoute,
   DocumentosRoute: DocumentosRoute,
+  EstadisticasRoute: EstadisticasRoute,
   SigloXxiRoute: SigloXxiRoute,
   PaisesSlugRoute: PaisesSlugRoute,
   PaisesIndexRoute: PaisesIndexRoute,

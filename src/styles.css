@@ -1074,7 +1074,7 @@ select {
   gap: 0.55rem;
   white-space: nowrap;
 }
-@media (max-width: 34rem), (min-width: 48rem) and (max-width: 58rem) {
+@media (max-width: 34rem), (min-width: 55rem) and (max-width: 68rem) {
   .archive-brand {
     display: none;
   }
@@ -2917,14 +2917,14 @@ select {
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .country-shortcuts img,
-  .facts a,
+  .facts > :is(a, button),
   .later a {
     transition:
       transform 200ms ease-out,
       box-shadow 200ms ease-out;
   }
   .country-shortcuts a:hover img,
-  .facts a:hover,
+  .facts > :is(a, button):hover,
   .later a:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-plate);
@@ -2936,41 +2936,123 @@ select {
 }
 .facts {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.2rem;
   margin: 1.6rem 0;
 }
-.facts a {
+.facts > :is(a, button) {
   border-radius: var(--panel-radius);
-  padding: clamp(1.4rem, 2.25vw, 2.3rem);
+  padding: clamp(1.25rem, 2vw, 1.8rem);
   background: var(--sky);
   font-size: 1.05rem;
   line-height: 1.48;
   text-wrap: pretty;
 }
-.facts a:nth-child(2) {
+.facts a:nth-of-type(2) {
   background: var(--blush);
 }
-.facts a:nth-child(3) {
+.facts a:nth-of-type(3) {
   background: var(--lilac);
 }
 .facts strong {
   display: block;
-  font: 650 clamp(2.45rem, 4.1vw, 4rem)/1.12 var(--font-sans);
+  font: 650 clamp(2.35rem, 3.85vw, 3.4rem)/1.12 var(--font-sans);
   color: var(--teal);
   letter-spacing: -0.05em;
   margin-bottom: 0.45rem;
 }
-.facts a:nth-child(2) strong {
+.facts a:nth-of-type(2) strong {
   color: var(--persimmon-ink);
 }
-.facts a:nth-child(3) strong {
+.facts a:nth-of-type(3) strong {
   color: oklch(40% 0.126 295);
 }
-.facts a:hover strong {
+.facts > :is(a, button):hover strong {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.1em;
+}
+.facts > button.world-rank {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--mint);
+  text-align: left;
+}
+.facts .world-rank strong,
+.compare-action {
+  color: #076347;
+}
+.compare-action {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+.compare-action svg {
+  flex-shrink: 0;
+}
+.world-rank:active {
+  box-shadow: inset 0 0 0 2px #076347;
+}
+@media (max-width: 1050px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.surname-comparison {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: min(35rem, 100% - 1.5rem);
+  height: fit-content;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  color: var(--navy);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow-plate);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.surname-comparison table {
+  width: 100%;
+  text-align: right;
+  font-size: clamp(0.85rem, 3.8vw, 1rem);
+  font-variant-numeric: tabular-nums;
+}
+.surname-comparison tr {
+  border-bottom: 1px solid var(--rule);
+}
+.surname-comparison tr.our-row {
+  background: var(--mint);
+  font-weight: 700;
+}
+.surname-comparison :is(th, td) {
+  padding-inline: clamp(0.2rem, 1.5vw, 0.75rem);
+}
+.surname-comparison th:first-child {
+  text-align: left;
+}
+.surname-comparison thead th {
+  padding-block: 0.5rem;
+  font-size: 0.85em;
+  color: var(--muted-foreground);
+}
+.surname-comparison tbody a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.15rem;
+  color: var(--teal);
+}
+.surname-comparison tbody a:hover {
+  text-decoration: underline;
 }
 .highlight-title {
   display: flex;
@@ -3056,16 +3138,18 @@ select {
     grid-template-columns: 1fr;
     gap: 0.85rem;
   }
-  .facts a {
+  .facts > :is(a, button),
+  .facts > button.world-rank {
     display: grid;
-    grid-template-columns: minmax(4.35rem, 28%) 1fr;
+    grid-template-columns: minmax(6.35rem, 30%) 1fr;
     padding: 1.2rem;
     gap: 1rem;
-    align-items: baseline;
-    font-size: 1.03rem;
+    align-items: center;
+    font-size: 1rem;
   }
   .facts strong {
-    font-size: clamp(1.45rem, 6.6vw, 2rem);
+    margin-bottom: 0;
+    font-size: clamp(1.3rem, 6vw, 2rem);
   }
   .mode button {
     font-size: 0.86rem;

@@ -7,6 +7,7 @@ import type { CountrySlug } from "@/data/types";
 import { useLang } from "@/lib/i18n";
 import { Rich } from "./Rich";
 import { SmartLink } from "./SmartLink";
+import { SurnameComparison } from "./SurnameComparison";
 
 const flags: Record<CountrySlug, string> = {
   argentina: "ar",
@@ -427,29 +428,30 @@ export function Highlights() {
   return (
     <section className="wrap highlights" id="curiosidades">
       <div className="highlight-title">
-        <h2 className="head2">{ui("¿Cuántos Villarino hay?", "How many Villarinos are there?")}</h2>
+        <h2 className="head2">{ui("¿Qué tan común es Villarino?", "How common is Villarino?")}</h2>
         <ArchiveIndex />
       </div>
       <div className="facts">
         <a href="#cifras">
           <strong>{ui("11.417", "11,417")}</strong>
           {ui(
-            "personas en el mundo, según la estimación de Forebears para 2014.",
-            "people worldwide, according to the 2014 estimate from Forebears.",
+            "personas se apellidaban Villarino en 2014, según Forebears.",
+            "people worldwide had this surname in 2014, according to Forebears.",
           )}
         </a>
+        <SurnameComparison />
         <a href="#cifras">
           <strong>{ui("46 %", "46%")}</strong>
           {ui(
-            "del total estimado vivía en Filipinas. ¡Más que en España, Argentina y México juntos!",
-            "of the estimated total lived in the Philippines. More than in Spain, Argentina and Mexico combined!",
+            "vivía en Filipinas, más que en España, Argentina y México juntos.",
+            "lived in the Philippines, more than in Spain, Argentina and Mexico combined.",
           )}
         </a>
         <a href="#r1321">
           <strong>{ui("705 años", "705 years")}</strong>
           {ui(
-            "separan la mención de Pedro Villarino en Oseira en 1321 del año 2026. Las menciones no demuestran una línea familiar continua.",
-            "separate the 1321 mention of Pedro Villarino in Oseira from 2026. These mentions do not prove a continuous family line.",
+            "entre la mención de Pedro Villarino en Oseira en 1321 y el año 2026.",
+            "between the record of Pedro Villarino in Oseira in 1321 and the year 2026.",
           )}
         </a>
       </div>

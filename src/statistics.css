@@ -1,0 +1,596 @@
+.stats {
+  padding-block: clamp(2.75rem, 5vw, 5.5rem) 0;
+  font-variant-numeric: tabular-nums;
+}
+.stats .head2 {
+  margin: 0.6rem 0 0.8rem;
+  font-size: clamp(2.1rem, 4.45vw, 3.7rem);
+  letter-spacing: -0.046em;
+}
+.stats-sub,
+.stat-note,
+.stats-method p,
+.stats-extra p,
+.analysis p {
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+  line-height: 1.5;
+}
+.stats-sub {
+  font-size: 1.12rem;
+  max-width: 80ch;
+}
+.surname-picks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.75rem 0 0.4rem;
+}
+.surname-picks button {
+  padding: clamp(0.85rem, 1.7vw, 1.45rem);
+  border-radius: 1.35rem;
+  background: color-mix(in oklch, currentColor 9%, white);
+  text-align: left;
+  box-shadow: inset 0 0 0 2px transparent;
+}
+.surname-picks button:hover,
+.series-switches button:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.surname-picks button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.surname-picks span,
+.chart-readout span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.surname-picks span {
+  font-weight: 650;
+  color: var(--navy);
+}
+.surname-picks svg {
+  margin-left: auto;
+}
+.surname-picks i,
+.chart-readout i {
+  display: block;
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 100%;
+  background: currentColor;
+}
+.surname-picks strong {
+  display: block;
+  color: var(--navy);
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  margin: 0.7rem 0 0.25rem;
+}
+.surname-picks small {
+  color: var(--muted-foreground);
+  font-size: 0.84rem;
+  font-weight: 550;
+}
+.stats a.plot-jump,
+.stats .refs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.4rem;
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+.stats a:hover {
+  text-decoration: underline;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 0.8rem;
+}
+.stat-panel {
+  background: var(--paper);
+  border-radius: var(--panel-radius);
+  padding: clamp(1.15rem, 3vw, 2.25rem);
+  box-shadow: var(--panel-shadow);
+  min-width: 0;
+}
+.stats h2 {
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  font-weight: 650;
+}
+.stat-note {
+  font-size: 0.94rem;
+  margin-top: 0.65rem;
+}
+.measure {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background: var(--sand);
+  border-radius: 2rem;
+  max-width: 100%;
+  margin-block: 1rem 0.7rem;
+}
+.measure button,
+.series-switches button {
+  min-height: 44px;
+  line-height: 1.25;
+  padding: 0.5rem 1rem;
+  font-size: 0.93rem;
+  font-weight: 600;
+  border-radius: 1.75rem;
+}
+.measure button[aria-pressed="true"] {
+  background: var(--paper);
+  box-shadow: 0 1px 5px #132b4e21;
+}
+.measure button:hover {
+  color: var(--teal);
+}
+.place-bars button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(8.8rem, auto) 1fr 6.2rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  min-height: 44px;
+  font-size: 0.95rem;
+  border-radius: 0.75rem;
+}
+.place-bars button:hover,
+.compare-row:hover {
+  background: var(--background);
+}
+.place-bars button[aria-pressed="true"],
+.compare-row[aria-pressed="true"] {
+  background: var(--teal-soft);
+  font-weight: 600;
+}
+.place-bars span:first-child,
+.focus-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.place-bars b,
+.compare-row b {
+  text-align: right;
+  font-weight: 600;
+}
+.stat-track {
+  height: 0.54rem;
+  border-radius: 10px;
+  background: var(--sand);
+  display: block;
+}
+.stat-track i {
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stat-track i {
+    transition: width 0.23s ease-out;
+  }
+}
+.focus-picker {
+  margin: 1.2rem 0 0.85rem;
+  position: relative;
+}
+.focus-picker > :first-child {
+  position: absolute;
+  left: 1rem;
+  pointer-events: none;
+}
+.focus-picker select {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 3.2rem;
+  border-radius: 1rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.place-insight {
+  border-radius: 1.2rem;
+  padding: 1rem 1.3rem;
+  background: var(--mint);
+  color: #0c4d42;
+}
+.place-insight span {
+  font-size: 0.95rem;
+  font-weight: 640;
+}
+.place-insight strong {
+  display: block;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  margin: 0.12rem 0;
+}
+.place-insight p {
+  font-size: 0.95rem;
+}
+.chart-key,
+.compare-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.65rem;
+}
+.chart-key {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+  margin-top: 0.72rem;
+}
+.compare-row {
+  gap: 0.4rem;
+  font-size: 1rem;
+  border-radius: 0.7rem;
+  min-height: 54px;
+}
+.compare-row small {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+.compare-row .stat-track {
+  grid-column: 1/-1;
+  height: 0.38rem;
+}
+.multi-plot,
+.stats-extra,
+.analysis {
+  margin-top: 1.35rem;
+}
+.plot-header,
+.series-switches,
+.chart-readout {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.plot-header {
+  justify-content: space-between;
+}
+.plot-header .measure {
+  margin: 0;
+}
+.plot-header .eyebrow {
+  margin-bottom: 0.6rem;
+}
+.series-switches {
+  margin: 1.45rem 0 1rem;
+}
+.series-switches button {
+  display: inline-flex;
+  gap: 0.48rem;
+  align-items: center;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  background: white;
+}
+.series-switches button[aria-pressed="true"] {
+  background: color-mix(in oklch, currentColor 8%, white);
+}
+.series-switches i {
+  height: 1.05rem;
+  width: 1.05rem;
+  border: 1.5px solid currentColor;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+}
+.series-switches button[aria-pressed="true"] i {
+  background: currentColor;
+}
+.series-switches svg {
+  color: white;
+}
+.chart-readout {
+  padding: 0.8rem 1rem;
+  min-height: 3.6rem;
+  gap: 0.5rem 1.4rem;
+  font-size: 0.94rem;
+  border-radius: 0.9rem;
+  background: var(--background);
+}
+.chart-readout > b {
+  font-size: 1.06rem;
+  min-width: 7.5rem;
+}
+
+.plot-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.ggplot {
+  width: 100%;
+  min-width: 0;
+  height: 350px;
+}
+.plot-country {
+  padding: 0.6rem 0.85rem;
+  border-radius: 1.5rem;
+  background: var(--sand);
+  font-size: 0.94rem;
+  min-height: 44px;
+}
+.chart-readout {
+  margin-top: 1rem;
+}
+.stats button[data-tip] {
+  position: relative;
+}
+@media (hover: hover) {
+  .stats button[data-tip]:is(:hover, :focus-visible)::after {
+    position: absolute;
+    content: attr(data-tip);
+    left: 50%;
+    bottom: calc(100% + 4px);
+    transform: translateX(-50%);
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.7rem;
+    pointer-events: none;
+    z-index: 3;
+    color: white;
+    background: var(--navy);
+    font-size: 0.85rem;
+    font-weight: 550;
+    width: max-content;
+    max-width: 100%;
+    text-align: center;
+    box-shadow: var(--panel-shadow);
+  }
+}
+.stats details {
+  margin-top: 1rem;
+}
+.stats summary {
+  min-height: 44px;
+  padding-block: 0.6rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+.stats table {
+  width: 100%;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 0.94rem;
+}
+.stats :is(td, th) {
+  padding: 0.55rem;
+  border-bottom: 1px solid var(--rule);
+}
+.stats th:first-child {
+  text-align: left;
+}
+.stats-extra p,
+.analysis p,
+.stats-method p {
+  margin-top: 0.72rem;
+}
+.stats-extra ul {
+  columns: 3;
+  column-gap: 2rem;
+}
+.stats-extra li {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  break-inside: avoid;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.45rem 0;
+  font-size: 0.94rem;
+}
+.stats-method {
+  padding: 2.25rem 0.25rem 0;
+  max-width: 88ch;
+}
+.stats-method .refs {
+  margin-top: 0.55rem;
+}
+@media (max-width: 960px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .surname-picks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stats-extra ul {
+    columns: 2;
+  }
+}
+@media (max-width: 620px) {
+  .surname-picks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .surname-picks button:first-child {
+    grid-column: 1/-1;
+  }
+  .surname-picks button {
+    padding: 0.9rem;
+  }
+  .surname-picks strong {
+    font-size: clamp(1.13rem, 5.2vw, 1.5rem);
+  }
+  .surname-picks span {
+    font-size: 0.94rem;
+  }
+  .surname-picks small {
+    font-size: 0.77rem;
+  }
+  .measure button,
+  .series-switches button {
+    font-size: 0.86rem;
+    padding: 0.48rem 0.68rem;
+  }
+  .place-bars button {
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem;
+    font-size: 0.94rem;
+    padding: 0.6rem 0.45rem;
+  }
+  .place-bars button .stat-track {
+    grid-column: 1/-1;
+    grid-row: 2;
+    height: 0.35rem;
+  }
+  .stats-extra ul {
+    columns: 1;
+  }
+  .series-switches {
+    gap: 0.45rem;
+  }
+  .chart-readout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .chart-readout b {
+    margin-left: auto;
+  }
+  .chart-readout > b {
+    margin: 0;
+  }
+}
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.8rem);
+  margin-top: 1.9rem;
+}
+.analysis-grid h3 {
+  font-size: 1.27rem;
+  font-weight: 650;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.analysis-grid p,
+.data-files p {
+  font-size: 1rem;
+  line-height: 1.52;
+  color: var(--muted-foreground);
+  max-width: 85ch;
+}
+.analysis-grid table {
+  margin-top: 1rem;
+  white-space: normal;
+}
+.analysis-grid th {
+  font-size: 0.88rem;
+}
+.analysis-grid .overlap {
+  border-collapse: separate;
+  border-spacing: 3px;
+  text-align: center;
+}
+.overlap :is(td, th) {
+  padding: 0;
+  border: 0;
+}
+.overlap thead th {
+  color: var(--muted-foreground);
+  font-weight: 600;
+  line-height: 2.1rem;
+}
+.overlap button {
+  width: 100%;
+  min-width: 2rem;
+  min-height: 44px;
+  display: block;
+  border-radius: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.overlap button[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 2px var(--navy),
+    inset 0 0 0 3px white;
+}
+.overlap button:hover {
+  outline: 2px solid var(--teal);
+}
+.analysis .pair {
+  padding: 0.8rem 1rem;
+  border-radius: 1rem;
+  background: var(--teal-soft);
+  font-size: 0.92rem;
+}
+.analysis .pair b {
+  font-size: 1rem;
+  color: var(--navy);
+}
+.data-files {
+  background: var(--teal-soft);
+  margin-top: 1.35rem;
+}
+.data-files :is(h2, p) {
+  margin-top: 0.75rem;
+}
+.file-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin: 1.3rem 0;
+}
+.file-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 46px;
+  padding: 0.5rem 1rem;
+  background: white;
+  color: var(--teal);
+  border-radius: 2rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.file-actions a:first-child {
+  background: var(--teal);
+  color: white;
+}
+@media (max-width: 960px) {
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .analysis-grid :is(td, th) {
+    padding-inline: 0.25rem;
+    font-size: 0.8rem;
+  }
+  .analysis-grid .overlap :is(td, th) {
+    padding: 0;
+  }
+  .file-actions a {
+    width: 100%;
+  }
+  .overlap button {
+    font-size: 0.77rem;
+    min-width: 0;
+  }
+  .analysis-grid .overlap {
+    table-layout: fixed;
+  }
+  .overlap th:first-child {
+    width: 4rem;
+  }
+  .analysis-grid .overlap th {
+    font-size: 0.75rem;
+  }
+}

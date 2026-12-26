@@ -10,6 +10,18 @@ This bilingual web application lets readers inspect the evidence themselves. It 
 
 Designed and curated by [Gonzalo Hernan Villarino Pizarro, PhD](https://gonzalovillarino.com/). He led the research, interaction design and scientific interpretation, with AI-assisted development using Lovable and Codex.
 
+## Reproducible data analysis
+
+[Open the interactive charts](https://los-villarino.lovable.app/estadisticas?lang=en#grafico) · [Download the frozen CSV](public/data/forebears-2014-v1.csv) · [Read the methods](analysis/README.md) · [Offline study bundle](public/data/forebears-2014-v1.zip)
+
+How much does the choice of countries change a comparison? The ten archive countries account for 97.8% of the worldwide Villarino estimate and only 0.15% of the Wang estimate. Including China raises coverage for Wang to 98.71%. The [sensitivity analysis](https://los-villarino.lovable.app/estadisticas?lang=en#analisis) lets readers switch between the two sets.
+
+- [Python](analysis/analyze.py) checks the versioned 2014 Forebears input and computes concentration, effective numbers of places and pairwise geographic overlap. Run `python3 analysis/analyze.py --check` to verify the saved results without a network connection.
+- [R and ggplot2](analysis/plot.R) generate the figure and convert the charts to Plotly traces. The [React component](src/components/archive/InteractiveGgplot.tsx) supports hover, touch, series selection and two axis scales. An HTML table provides the same values.
+- [Validation tests](src/test/statistics.test.ts) compare the chart layers with the study data and independently recompute distribution overlap.
+
+[![Five surnames across eleven countries, 2014 estimates on a logarithmic scale](public/data/forebears-2014-v1.svg)](https://los-villarino.lovable.app/estadisticas?lang=en#grafico)
+
 ## Explore the application
 
 | Try it live | How it works |

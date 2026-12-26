@@ -9,6 +9,7 @@ const NAV = [
   { to: "/documentos", es: "Documentos", en: "Documents" },
   { to: "/siglo-xxi", es: "Siglo XXI", en: "21st century" },
   { to: "/ciencia", es: "Ciencia", en: "Science" },
+  { to: "/estadisticas", es: "Estadísticas", en: "Statistics" },
 ] as const;
 
 function remember(lang: "es" | "en") {
@@ -100,7 +101,7 @@ export function Header() {
           </span>
           <span className="archive-brand">{ui("Archivo Villarino", "Villarino Archive")}</span>
         </Link>
-        <nav aria-label={ui("Secciones", "Sections")} className="hidden md:block">
+        <nav aria-label={ui("Secciones", "Sections")} className="hidden min-[880px]:block">
           <ul className="flex items-center gap-1">
             {NAV.map((n) => (
               <li key={n.to}>
@@ -119,7 +120,7 @@ export function Header() {
           <LangSwitch />
           <button
             type="button"
-            className="ui tap -mr-2 inline-flex items-center justify-center rounded-full px-3 text-sm font-semibold md:hidden"
+            className="ui tap -mr-2 inline-flex items-center justify-center rounded-full px-3 text-sm font-semibold min-[880px]:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
             onClick={() => setOpen((o) => !o)}
@@ -132,7 +133,7 @@ export function Header() {
         <nav
           id="menu-movil"
           aria-label={ui("Secciones", "Sections")}
-          className="border-t border-rule/70 bg-background md:hidden"
+          className="border-t border-rule/70 bg-background min-[880px]:hidden"
         >
           <ul className="wrap py-3">
             {NAV.map((n) => (

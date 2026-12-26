@@ -1,0 +1,656 @@
+{
+  "sha256": "7063b780da7347fdac293276a4a19e31f349e269f69bd0b31fd99f2e9ca340f9",
+  "world": {
+    "villarino": {
+      "name": "Villarino",
+      "people": 11417,
+      "rank": 45455
+    },
+    "pizarro": {
+      "name": "Pizarro",
+      "people": 147855,
+      "rank": 3794
+    },
+    "smith": {
+      "name": "Smith",
+      "people": 4458855,
+      "rank": 130
+    },
+    "garcia": {
+      "name": "Garcia",
+      "people": 10671483,
+      "rank": 47
+    },
+    "wang": {
+      "name": "Wang",
+      "people": 107002577,
+      "rank": 1
+    }
+  },
+  "frequency": {
+    "villarino": {
+      "filipinas": [
+        5232,
+        19350,
+        2351
+      ],
+      "espana": [
+        1828,
+        25576,
+        2677
+      ],
+      "argentina": [
+        1691,
+        25277,
+        2127
+      ],
+      "mexico": [
+        1175,
+        105639,
+        3841
+      ],
+      "eeuu": [
+        543,
+        667512,
+        53277
+      ],
+      "brasil": [
+        191,
+        1120808,
+        39127
+      ],
+      "uruguay": [
+        174,
+        19723,
+        2251
+      ],
+      "peru": [
+        134,
+        237195,
+        10049
+      ],
+      "cuba": [
+        124,
+        92925,
+        2894
+      ],
+      "chile": [
+        74,
+        238060,
+        7251
+      ],
+      "china": [
+        1,
+        1367321566,
+        51149
+      ]
+    },
+    "pizarro": {
+      "filipinas": [
+        4743,
+        21345,
+        2697
+      ],
+      "espana": [
+        11988,
+        3900,
+        482
+      ],
+      "argentina": [
+        15055,
+        2839,
+        359
+      ],
+      "mexico": [
+        5231,
+        23729,
+        1709
+      ],
+      "eeuu": [
+        7363,
+        49227,
+        5968
+      ],
+      "brasil": [
+        1095,
+        195502,
+        7531
+      ],
+      "uruguay": [
+        288,
+        11916,
+        1339
+      ],
+      "peru": [
+        20284,
+        1567,
+        258
+      ],
+      "cuba": [
+        229,
+        50318,
+        2053
+      ],
+      "chile": [
+        53997,
+        326,
+        58
+      ],
+      "china": [
+        2,
+        683660783,
+        30601
+      ]
+    },
+    "smith": {
+      "filipinas": [
+        2404,
+        42112,
+        6667
+      ],
+      "espana": [
+        4699,
+        9949,
+        1174
+      ],
+      "argentina": [
+        3314,
+        12898,
+        1169
+      ],
+      "mexico": [
+        3382,
+        36702,
+        2170
+      ],
+      "eeuu": [
+        2885498,
+        126,
+        1
+      ],
+      "brasil": [
+        3905,
+        54821,
+        2096
+      ],
+      "uruguay": [
+        209,
+        16420,
+        1851
+      ],
+      "peru": [
+        660,
+        48158,
+        4157
+      ],
+      "cuba": [
+        2025,
+        5690,
+        630
+      ],
+      "chile": [
+        2017,
+        8734,
+        826
+      ],
+      "china": [
+        1502,
+        910334,
+        283
+      ]
+    },
+    "garcia": {
+      "filipinas": [
+        441075,
+        230,
+        2
+      ],
+      "espana": [
+        1496432,
+        31,
+        1
+      ],
+      "argentina": [
+        320032,
+        134,
+        9
+      ],
+      "mexico": [
+        3575796,
+        35,
+        2
+      ],
+      "eeuu": [
+        905209,
+        400,
+        10
+      ],
+      "brasil": [
+        402190,
+        532,
+        67
+      ],
+      "uruguay": [
+        40688,
+        84,
+        6
+      ],
+      "peru": [
+        304143,
+        105,
+        4
+      ],
+      "cuba": [
+        305889,
+        38,
+        5
+      ],
+      "chile": [
+        70567,
+        250,
+        42
+      ],
+      "china": [
+        180,
+        7596231,
+        536
+      ]
+    },
+    "wang": {
+      "filipinas": [
+        673,
+        150428,
+        25132
+      ],
+      "espana": [
+        13033,
+        3587,
+        433
+      ],
+      "argentina": [
+        311,
+        137439,
+        11638
+      ],
+      "mexico": [
+        114,
+        1088826,
+        13775
+      ],
+      "eeuu": [
+        142664,
+        2541,
+        254
+      ],
+      "brasil": [
+        1789,
+        119661,
+        4540
+      ],
+      "uruguay": [
+        21,
+        163417,
+        13939
+      ],
+      "peru": [
+        120,
+        264868,
+        10614
+      ],
+      "cuba": [
+        4,
+        2880679,
+        10064
+      ],
+      "chile": [
+        311,
+        56645,
+        2462
+      ],
+      "china": [
+        105459482,
+        13,
+        1
+      ]
+    }
+  },
+  "additional": [
+    {
+      "es": "Francia",
+      "en": "France",
+      "count": 48
+    },
+    {
+      "es": "Venezuela",
+      "en": "Venezuela",
+      "count": 39
+    },
+    {
+      "es": "Emiratos Árabes Unidos",
+      "en": "United Arab Emirates",
+      "count": 36
+    },
+    {
+      "es": "Canadá",
+      "en": "Canada",
+      "count": 27
+    },
+    {
+      "es": "Singapur",
+      "en": "Singapore",
+      "count": 13
+    },
+    {
+      "es": "Suiza",
+      "en": "Switzerland",
+      "count": 13
+    },
+    {
+      "es": "Ecuador",
+      "en": "Ecuador",
+      "count": 12
+    },
+    {
+      "es": "Inglaterra",
+      "en": "England",
+      "count": 12
+    },
+    {
+      "es": "Tailandia",
+      "en": "Thailand",
+      "count": 9
+    },
+    {
+      "es": "Catar",
+      "en": "Qatar",
+      "count": 6
+    },
+    {
+      "es": "Kuwait",
+      "en": "Kuwait",
+      "count": 4
+    },
+    {
+      "es": "Italia",
+      "en": "Italy",
+      "count": 3
+    },
+    {
+      "es": "Australia",
+      "en": "Australia",
+      "count": 3
+    },
+    {
+      "es": "Alemania",
+      "en": "Germany",
+      "count": 2
+    },
+    {
+      "es": "Suecia",
+      "en": "Sweden",
+      "count": 2
+    },
+    {
+      "es": "Malasia",
+      "en": "Malaysia",
+      "count": 2
+    },
+    {
+      "es": "Colombia",
+      "en": "Colombia",
+      "count": 2
+    },
+    {
+      "es": "Países Bajos",
+      "en": "Netherlands",
+      "count": 2
+    },
+    {
+      "es": "Paraguay",
+      "en": "Paraguay",
+      "count": 2
+    },
+    {
+      "es": "China",
+      "en": "China",
+      "count": 1
+    },
+    {
+      "es": "Austria",
+      "en": "Austria",
+      "count": 1
+    },
+    {
+      "es": "Bélgica",
+      "en": "Belgium",
+      "count": 1
+    },
+    {
+      "es": "Dinamarca",
+      "en": "Denmark",
+      "count": 1
+    },
+    {
+      "es": "Andorra",
+      "en": "Andorra",
+      "count": 1
+    },
+    {
+      "es": "Portugal",
+      "en": "Portugal",
+      "count": 1
+    },
+    {
+      "es": "Noruega",
+      "en": "Norway",
+      "count": 1
+    },
+    {
+      "es": "Kenia",
+      "en": "Kenya",
+      "count": 1
+    },
+    {
+      "es": "Japón",
+      "en": "Japan",
+      "count": 1
+    },
+    {
+      "es": "Indonesia",
+      "en": "Indonesia",
+      "count": 1
+    },
+    {
+      "es": "India",
+      "en": "India",
+      "count": 1
+    },
+    {
+      "es": "Hong Kong",
+      "en": "Hong Kong",
+      "count": 1
+    },
+    {
+      "es": "Chequia",
+      "en": "Czechia",
+      "count": 1
+    },
+    {
+      "es": "República Dominicana",
+      "en": "Dominican Republic",
+      "count": 1
+    }
+  ],
+  "analysis": {
+    "archive": {
+      "metrics": {
+        "villarino": {
+          "total": 11166,
+          "coverage": 0.9780152404309364,
+          "leading": "filipinas",
+          "share": 0.46856528747984955,
+          "concentration": 0.2835743816732873,
+          "effective": 3.5264116388063695
+        },
+        "pizarro": {
+          "total": 120273,
+          "coverage": 0.8134523688749112,
+          "leading": "chile",
+          "share": 0.4489536304906338,
+          "concentration": 0.26289202392450106,
+          "effective": 3.803843057205821
+        },
+        "smith": {
+          "total": 2908113,
+          "coverage": 0.6522107132885012,
+          "leading": "eeuu",
+          "share": 0.9922234796240724,
+          "concentration": 0.9845162045346569,
+          "effective": 1.0157273139782008
+        },
+        "garcia": {
+          "total": 7862021,
+          "coverage": 0.7367318113143225,
+          "leading": "mexico",
+          "share": 0.4548189326891902,
+          "concentration": 0.26688388670523633,
+          "effective": 3.7469478294298977
+        },
+        "wang": {
+          "total": 159040,
+          "coverage": 0.0014863193435051569,
+          "leading": "eeuu",
+          "share": 0.8970321931589538,
+          "concentration": 0.8115354100362993,
+          "effective": 1.2322321215229177
+        }
+      },
+      "overlap": {
+        "villarino": {
+          "villarino": 1.0,
+          "pizarro": 0.3884354009012445,
+          "smith": 0.05640628931735696,
+          "garcia": 0.4663931350675032,
+          "wang": 0.15159757578247562
+        },
+        "pizarro": {
+          "villarino": 0.3884354009012445,
+          "pizarro": 1.0,
+          "smith": 0.06899558034782488,
+          "garcia": 0.3455899967983892,
+          "wang": 0.16204241210359444
+        },
+        "smith": {
+          "villarino": 0.05640628931735696,
+          "pizarro": 0.06899558034782488,
+          "smith": 1.0,
+          "garcia": 0.12291345526836812,
+          "wang": 0.9036913839861271
+        },
+        "garcia": {
+          "villarino": 0.4663931350675032,
+          "pizarro": 0.3455899967983892,
+          "smith": 0.12291345526836812,
+          "garcia": 1.0,
+          "wang": 0.2181047417334868
+        },
+        "wang": {
+          "villarino": 0.15159757578247562,
+          "pizarro": 0.16204241210359444,
+          "smith": 0.9036913839861271,
+          "garcia": 0.2181047417334868,
+          "wang": 1.0
+        }
+      }
+    },
+    "extended": {
+      "metrics": {
+        "villarino": {
+          "total": 11167,
+          "coverage": 0.9781028291144784,
+          "leading": "filipinas",
+          "share": 0.46852332766186083,
+          "concentration": 0.28352360404099414,
+          "effective": 3.5270432011558794
+        },
+        "pizarro": {
+          "total": 120275,
+          "coverage": 0.8134658956409996,
+          "leading": "chile",
+          "share": 0.4489461650384535,
+          "concentration": 0.26288328124235144,
+          "effective": 3.803969561221744
+        },
+        "smith": {
+          "total": 2909615,
+          "coverage": 0.6525475710692543,
+          "leading": "eeuu",
+          "share": 0.9917112745157005,
+          "concentration": 0.983500280448279,
+          "effective": 1.0167765275513703
+        },
+        "garcia": {
+          "total": 7862201,
+          "coverage": 0.7367486786981715,
+          "leading": "mexico",
+          "share": 0.45480851990428633,
+          "concentration": 0.2668716671017937,
+          "effective": 3.7471193958501665
+        },
+        "wang": {
+          "total": 105618522,
+          "coverage": 0.9870652180647949,
+          "leading": "china",
+          "share": 0.998494203507222,
+          "concentration": 0.9969925145316386,
+          "effective": 1.0030165577218744
+        }
+      },
+      "overlap": {
+        "villarino": {
+          "villarino": 1.0,
+          "pizarro": 0.388440665837038,
+          "smith": 0.05648746971689463,
+          "garcia": 0.466381061837098,
+          "wang": 0.0015953460584626439
+        },
+        "pizarro": {
+          "villarino": 0.388440665837038,
+          "pizarro": 1.0,
+          "smith": 0.06900717653113263,
+          "garcia": 0.3456003250057494,
+          "wang": 0.0015224250523290664
+        },
+        "smith": {
+          "villarino": 0.05648746971689463,
+          "pizarro": 0.06900717653113263,
+          "smith": 1.0,
+          "garcia": 0.12292969924371001,
+          "wang": 0.002022015992608771
+        },
+        "garcia": {
+          "villarino": 0.466381061837098,
+          "pizarro": 0.3456003250057494,
+          "smith": 0.12292969924371001,
+          "garcia": 1.0,
+          "wang": 0.0015286908451356026
+        },
+        "wang": {
+          "villarino": 0.0015953460584626439,
+          "pizarro": 0.0015224250523290664,
+          "smith": 0.002022015992608771,
+          "garcia": 0.0015286908451356026,
+          "wang": 1.0
+        }
+      }
+    }
+  },
+  "full": {
+    "total": 11417,
+    "coverage": 1.0,
+    "leading": "filipinas",
+    "share": 0.45826399229219583,
+    "concentration": 0.2712939447757378,
+    "effective": 3.686038775493641
+  }
+}

@@ -128,13 +128,18 @@ it("explains common ancestors and the dates of the four branches in both languag
   for (const lang of ["", "?lang=en"]) {
     const page = await renderAt("/ciencia" + lang);
     expect(page.querySelector("#adn h2")?.textContent).toContain(
-      lang ? "common ancestor" : "antepasado común",
+      lang ? "does not prove kinship" : "no demuestra parentesco",
+    );
+    const scope = page.querySelector("#adn .reply")?.textContent;
+    expect(scope).toContain(lang ? "common ancestor" : "antepasado común");
+    expect(scope).toContain(
+      lang ? "cannot establish or rule out" : "no se puede confirmar ni descartar",
     );
     expect(page.getElementById("por-que-y")?.textContent).toContain(
       lang ? "common ancestors" : "antepasados comunes",
     );
     expect(page.getElementById("adn")?.textContent).toContain(
-      lang ? "E-M183 is not unique" : "E-M183 no es exclusivo",
+      lang ? "The Villarino surname does not indicate" : "El apellido Villarino no indica",
     );
     expect(page.querySelectorAll("#marcadores .marker-choices button")).toHaveLength(4);
     const ages = page.querySelector(".marker-choices")?.textContent?.replace(/[.,]/g, "") ?? "";

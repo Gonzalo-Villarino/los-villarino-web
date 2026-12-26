@@ -55,6 +55,21 @@ it("returns a new dot on the first visit and keeps one country code after repeat
   expect(await list.json()).toEqual({ active: true, codes: ["CH", "CL", "DE", "PE", "PH", "US"] });
 });
 
+it("accepts the zero-byte POST stream used by the production edge", async () => {
+  const db = database();
+  const request = visit("UY", { "Content-Length": "0" });
+  Object.defineProperty(request, "body", {
+    value: new ReadableStream({
+      start(controller) {
+        controller.close();
+      },
+    }),
+  });
+  const response = await worker.fetch(request, db);
+  expect(await readCodes(response)).toEqual(["CH", "CL", "US", "UY"]);
+  expect(db.insert.mock.calls).toEqual([["UY"]]);
+});
+
 it("ignores country inputs, opt-outs, unknown locations and requests from other sites", async () => {
   const db = database();
   for (const headers of [

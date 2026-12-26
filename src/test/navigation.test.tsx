@@ -31,6 +31,17 @@ describe.each([
     expect(source?.getAttribute("rel")).toContain("noopener");
   });
 
+  it("explains the limits of shared surnames directly below the homepage tagline", async () => {
+    const page = await renderAt("/" + query);
+    const note = page.querySelector(".intro .slogan + .surname-note");
+    expect(note?.textContent).toContain(
+      query
+        ? "Sharing the Villarino surname does not necessarily imply a genealogical relationship or a common family origin."
+        : "Compartir el apellido Villarino no implica necesariamente un parentesco genealógico ni un origen familiar común.",
+    );
+    expect(note?.nextElementSibling?.classList.contains("actions")).toBe(true);
+  });
+
   it("keeps the house link outside the menu and returns to each year in the same language", async () => {
     const spain = await renderAt("/paises/espana" + query + "#r1358");
     const home = await renderAt("/" + query);

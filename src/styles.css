@@ -1127,6 +1127,22 @@ select {
   letter-spacing: -0.035em;
   line-height: 1.25;
 }
+.surname-note {
+  max-width: 54ch;
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font: 400 1rem/1.55 var(--font-sans);
+  text-wrap: pretty;
+}
+.surname-note + .actions {
+  margin-top: clamp(1.25rem, 2vw, 2rem);
+}
+@media (max-width: 850px) {
+  .surname-note {
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+}
 .actions {
   display: flex;
   align-items: center;

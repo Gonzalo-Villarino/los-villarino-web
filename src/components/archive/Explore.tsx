@@ -24,6 +24,12 @@ export function Hero() {
         <p className="slogan">
           {ui("Un apellido, muchas historias.", "One surname, many stories.")}
         </p>
+        <p className="surname-note">
+          {ui(
+            "Este archivo explora la historia de un apellido. Compartir el apellido Villarino no implica necesariamente un parentesco genealógico ni un origen familiar común.",
+            "This archive explores the history of a surname. Sharing the Villarino surname does not necessarily imply a genealogical relationship or a common family origin.",
+          )}
+        </p>
         <div className="actions">
           <Link className="action solid" to="/paises">
             <Compass size={19} />

@@ -1,129 +1,84 @@
-import { useState, useEffect } from "react";
+import { useRef, useEffect, useSyncExternalStore } from "react";
 import points from "@/data/country-points.json";
 import { useLang } from "@/lib/i18n";
+import { refreshCountries, subscribe, snapshot, serverSnapshot } from "@/lib/readerUpdates";
 
-const endpoint = "/api/reader-countries";
-const examples = ["PH", "PE", "DE"];
-type Code = keyof typeof points;
-const valid = (c: unknown): c is Code => typeof c === "string" && Object.hasOwn(points, c);
-
-// The preview never writes. No client identifier, user input or network address goes into the body.
-let snapshot: Promise<{ active: boolean; codes: Code[] }> | undefined;
-function readerCountries() {
-  return (snapshot ??= fetch(endpoint, {
-    credentials: "omit",
-    mode: "same-origin",
-    referrerPolicy: "no-referrer",
-  })
-    .then((r) => r.json())
-    .then((x: { active: boolean; codes: unknown[] }) => ({
-      active: x.active === true,
-      codes: x.codes.filter(valid),
-    }))
-    .catch(() => ({ active: false, codes: [] })));
-}
 export function ReaderSignal() {
   useEffect(() => {
-    if (
-      navigator.doNotTrack === "1" ||
-      (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl
-    )
-      return;
-    const send = () =>
-      void readerCountries()
-        .then(async ({ active }) => {
-          if (active)
-            await fetch(endpoint, {
-              method: "POST",
-              credentials: "omit",
-              mode: "same-origin",
-              referrerPolicy: "origin",
-            });
-        })
-        .catch(() => {});
-    if (document.visibilityState === "visible") {
-      send();
-      return;
-    }
-    function visible() {
-      if (document.visibilityState === "visible") {
-        send();
-        document.removeEventListener("visibilitychange", visible);
-      }
-    }
-    document.addEventListener("visibilitychange", visible);
-    return () => document.removeEventListener("visibilitychange", visible);
+    const update = () => void refreshCountries();
+    update();
+    document.addEventListener("visibilitychange", update);
+    window.addEventListener("online", update);
+    return () => {
+      document.removeEventListener("visibilitychange", update);
+      window.removeEventListener("online", update);
+    };
   }, []);
   return null;
 }
 
 export function Readers() {
   const { ui, lang } = useLang();
-  const [data, set] = useState<{ active: boolean; codes: Code[] } | null>(null);
-  const [sample, show] = useState(false);
+  const { codes, status } = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
+  const section = useRef<HTMLElement>(null);
   useEffect(() => {
-    let alive = true;
-    void readerCountries().then((response) => {
-      if (alive) set(response);
-    });
+    const check = () => {
+      const bounds = section.current?.getBoundingClientRect();
+      if (bounds && bounds.bottom > 0 && bounds.top < window.innerHeight) void refreshCountries();
+    };
+    const observer =
+      typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(check) : null;
+    if (section.current) observer?.observe(section.current);
+    const timer = window.setInterval(check, 60000);
     return () => {
-      alive = false;
+      observer?.disconnect();
+      window.clearInterval(timer);
     };
   }, []);
-  const demo = !!data && !data.active && sample;
-  const codes = demo ? examples.filter(valid) : (data?.codes ?? []);
   const names = new Intl.DisplayNames([lang], { type: "region" });
   return (
-    <section className="wrap readers" id="visitas">
+    <section className="wrap readers" id="visitas" ref={section}>
       <div>
         <div className="eyebrow">{ui("Lectores", "Readers")}</div>
         <h2 className="head2">
           {ui("¿Desde dónde se lee el archivo?", "Where are people reading from?")}
         </h2>
-        <p className="ui" role="status">
-          {!data
-            ? "…"
-            : demo
-              ? ui("Ejemplo · Estos puntos son de prueba.", "Example · These are test dots.")
-              : !data.active
-                ? ui(
-                    "Vista previa sin registro de visitas.",
-                    "Preview only. Visits are not recorded.",
-                  )
-                : codes.length
-                  ? ui(
-                      "Un punto por país o territorio de conexión.",
-                      "One dot per country or territory of connection.",
-                    )
-                  : ui("Todavía no hay puntos registrados.", "No dots recorded yet.")}
+        <p className="ui">
+          {ui(
+            "Cada punto verde marca un país o territorio desde donde alguien visitó el archivo. El punto permanece después de la visita.",
+            "Each green dot marks a country or territory where someone visited the archive. The dot stays after the visit ends.",
+          )}
         </p>
-        {data && !data.active && (
-          <button className="src-link" aria-pressed={sample} onClick={() => show(!sample)}>
-            {sample ? ui("Ocultar ejemplo", "Hide example") : ui("Ver ejemplo", "Show example")}
-          </button>
-        )}
-        <p className="ui reader-countries">
+        <p className="ui reader-countries" role="status">
           {codes
-            .map((c) => names.of(c))
-            .sort((a, b) => a!.localeCompare(b!, lang))
+            .map((c) => names.of(c) ?? c)
+            .sort((a, b) => a.localeCompare(b, lang))
             .join(" · ")}
         </p>
+        {status === "offline" && (
+          <p className="ui">
+            <small>
+              {ui(
+                "Últimos datos disponibles. No se pudo actualizar el mapa.",
+                "Showing the last available countries. The map could not refresh.",
+              )}
+            </small>
+          </p>
+        )}
         <details className="ui">
           <summary>{ui("Acerca del mapa", "About the map")}</summary>
           <p>
             {ui(
-              "Cuando está activo, el mapa guarda solo el código del país o territorio que estima Cloudflare. Todos los lectores de un mismo país comparten un punto fijo. Una VPN puede cambiar el país que aparece.",
-              "When active, the map saves only the country or territory code estimated by Cloudflare. All readers in a country share a single fixed dot. A VPN can change the country shown.",
+              "Las primeras visitas desde Chile, Estados Unidos y Suiza figuran en el informe de Lovable Analytics consultado el 26 de diciembre de 2026. Desde entonces, cada país nuevo se añade automáticamente. El mapa se actualiza cada minuto mientras está visible.",
+              "The Lovable Analytics report checked on 26 December 2026 showed visits from Chile, Switzerland and the United States. New countries are added automatically. The map refreshes every minute while in view.",
             )}
           </p>
-          {data?.active && (
-            <p>
-              {ui(
-                "Cloudflare procesa la dirección IP para estimar el país. El mapa no la guarda.",
-                "Cloudflare processes the IP address to estimate the country. The map does not store it.",
-              )}
-            </p>
-          )}
+          <p>
+            {ui(
+              "Cloudflare estima el país a partir de la dirección IP. El mapa solo guarda el código del país. Una VPN puede cambiar el resultado. Las visitas con Do Not Track o Global Privacy Control activados no añaden puntos.",
+              "Cloudflare estimates the country from the IP address. The map stores only the country code. A VPN can change the result. Visits with Do Not Track or Global Privacy Control enabled do not add dots.",
+            )}
+          </p>
           <div className="refs">
             <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">
               Natural Earth ↗
@@ -141,18 +96,30 @@ export function Readers() {
           </div>
         </details>
       </div>
-      <div className="reader-map">
+      <div className="reader-map" data-map-status={status}>
         <svg viewBox="0 0 720 360" aria-hidden="true">
           <image href="/images/readers-land.svg" width="720" height="360" />
-          {codes.map((c) => (
-            <g key={c} transform={"translate(" + points[c].join(" ") + ")"}>
+          {codes.map((c, i) => (
+            <g key={c} data-country={c} transform={"translate(" + points[c].join(" ") + ")"}>
               <title>{names.of(c)}</title>
-              <circle r="13" fill="#ffcc60" opacity=".25" />
-              <circle r="5" fill="#ffcc60" stroke="white" strokeWidth="2" />
+              <circle
+                className="reader-pulse"
+                r="12"
+                fill="#48ffa0"
+                opacity=".3"
+                style={{ animationDelay: -i * 0.87 + "s" }}
+              />
+              <circle
+                className="reader-dot"
+                r="5.5"
+                fill="#39f788"
+                stroke="#effff6"
+                strokeWidth="1.8"
+                style={{ animationDelay: -i * 0.87 + "s" }}
+              />
             </g>
           ))}
         </svg>
-        {demo && <span className="ui">{ui("Ejemplo", "Example")}</span>}
       </div>
     </section>
   );

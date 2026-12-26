@@ -19,6 +19,18 @@ describe.each([
   { query: "", label: "Inicio", back: "Cronología" },
   { query: "?lang=en", label: "Home", back: "Timeline" },
 ])("archive navigation in $label", ({ query, label, back }) => {
+  it("renders real launch countries in the reader map before JavaScript loads", async () => {
+    const page = await renderAt("/" + query);
+    const map = page.querySelector("#visitas")!;
+    expect(
+      [...map.querySelectorAll("[data-country]")].map((el) => el.getAttribute("data-country")),
+    ).toEqual(["CH", "CL", "US"]);
+    expect(map.querySelectorAll(".reader-dot")).toHaveLength(3);
+    expect(map.querySelector(".reader-countries")?.textContent).toBe(
+      query ? "Chile · Switzerland · United States" : "Chile · Estados Unidos · Suiza",
+    );
+  });
+
   it("links the translated footer to the public source alongside the author", async () => {
     const page = await renderAt("/documentos" + query);
     const footer = page.querySelector("footer#gonzalo");

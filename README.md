@@ -55,7 +55,9 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5186
 ```
 
-Open [the local English edition](http://127.0.0.1:5186/?lang=en). No API key or account is required. The optional reader map stays inactive without production bindings.
+Open [the local English edition](http://127.0.0.1:5186/?lang=en). No API key or account is required. Local builds and previews can read the [reader map](https://los-villarino.lovable.app/?lang=en#visitas) without adding dots.
+
+The [Cloudflare Worker](workers/reader-countries.ts) uses a [D1 table](workers/countries.sql) with one two-letter code per country or territory. The initial three countries come from the archive’s Lovable Analytics report checked on 26 December 2026. On the published site, an empty request lets Cloudflare estimate the country. The map stores no IP addresses, individual records, timestamps or counts. The [client](src/lib/readerUpdates.ts) respects Do Not Track and Global Privacy Control and refreshes the map every minute while it is in view.
 
 - `npm run check` runs TypeScript checks, the [test suite](src/test) and the production build.
 - `npm run lint` checks the source with ESLint.

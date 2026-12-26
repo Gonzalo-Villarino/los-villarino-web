@@ -1,0 +1,775 @@
+[
+  {
+    "stop": "filipinas"
+  },
+  {
+    "slug": "chile",
+    "hash": "xxi-chile-gonzalo-pizarro",
+    "name": "Gonzalo Hernan Villarino Pizarro",
+    "line": [
+      "Biólogo y editor del Archivo Villarino. Investiga la genómica y la edición genética.",
+      "Biologist and editor of the Villarino Archive. His research spans genomics and gene editing."
+    ],
+    "caption": [
+      "Biología y genómica",
+      "Biology and genomics"
+    ],
+    "credit": "Gonzalo Villarino",
+    "file": "gonzalo-villarino-pizarro.jpg",
+    "source": "https://gonzalovillarino.com/",
+    "fit": true,
+    "portrait": true
+  },
+  {
+    "slug": "uruguay",
+    "hash": "montevideo",
+    "name": "Basilio Villarino",
+    "line": [
+      "Un catálogo atribuye al piloto una copia de un mapa de 1774. La foto muestra la ciudad actual.",
+      "A catalogue credits the pilot with a map copy dated 1774. The photograph shows the modern city."
+    ],
+    "caption": "Montevideo",
+    "credit": "Marcelo Campi",
+    "file": "gallery-montevideo0.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_City_%28198895997%29_%28cropped%29.jpg",
+    "license": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "slug": "argentina",
+    "hash": "xxi-argentina",
+    "name": "Juan Pablo Villarino",
+    "line": [
+      "En «Vagabundeando en el Eje del Mal» narra su viaje a dedo por Irak, Irán y Afganistán.",
+      "In Vagabundeando en el Eje del Mal, he recounts hitchhiking through Iraq, Iran and Afghanistan."
+    ],
+    "caption": [
+      "Libro de viajes",
+      "Travel book"
+    ],
+    "credit": "Acróbata del Camino",
+    "file": "https://acrobatadelcamino.com/wp-content/uploads/2012/08/vagabundeando-en-el-eje-del-mal-1.jpg",
+    "source": "https://acrobatadelcamino.com/vagabundeando-en-el-eje-del-mal-versin/",
+    "fit": true
+  },
+  {
+    "stop": "mexico"
+  },
+  {
+    "slug": "espana",
+    "hash": "xxi-espana",
+    "name": "Ernesto Villarino",
+    "line": [
+      "El equipo de Villarino calculó cuánto tarda el agua en desplazarse entre distintas zonas del océano.",
+      "Villarino and his colleagues estimated how long it takes water to travel between different parts of the ocean."
+    ],
+    "caption": "Nature Communications · 2018 · Fig. 5",
+    "credit": "E. Villarino et al.",
+    "file": "villarino-et-al-2018-fig5.jpg",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5762663/#Fig5",
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "fit": true
+  },
+  {
+    "slug": "eeuu",
+    "hash": "xxi-eeuu-elsa",
+    "name": "Elsa Villarino",
+    "line": [
+      "La Universidad de California en San Diego destaca su trabajo en ensayos clínicos de medicamentos contra la tuberculosis.",
+      "The University of California San Diego highlights her work on clinical trials of tuberculosis drugs."
+    ],
+    "caption": [
+      "Salud pública",
+      "Public health"
+    ],
+    "credit": "UC San Diego",
+    "file": "https://globalhealthprogram.ucsd.edu/_images/DSC_8751copiaCROP.jpg",
+    "source": "https://globalhealthprogram.ucsd.edu/about/faculty.html",
+    "fit": true,
+    "portrait": true
+  },
+  {
+    "slug": "peru",
+    "hash": "xxi-peru",
+    "name": "José Antonio Villarino",
+    "line": [
+      "Participó en el libro «El Señor de los Milagros. Historia, devoción e identidad del Perú». La foto muestra la procesión en Lima.",
+      "A contributor to El Señor de los Milagros. Historia, devoción e identidad del Perú. The photograph shows the procession in Lima."
+    ],
+    "caption": "Lima · 2004",
+    "credit": "12C HSMN",
+    "file": "gallery-lima.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Se%C3%B1ordelosMilagros2004.jpg",
+    "license": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "stop": "brasil"
+  },
+  {
+    "stop": "cuba"
+  },
+  {
+    "slug": "brasil",
+    "hash": "xxi-brasil",
+    "name": "Caio Villarino",
+    "line": [
+      "En este número de Geoconexões, su artículo explora cómo enseñar el espacio geográfico desde la educación popular.",
+      "His paper in this issue of Geoconexões explores how popular education can inform the teaching of geography."
+    ],
+    "caption": [
+      "Portada de la revista · 2022",
+      "Journal cover · 2022"
+    ],
+    "credit": "J. G. Bezerra Galvão Junior · IFRN",
+    "file": "https://www2.ifrn.edu.br/ojs/public/journals/5/cover_issue_237_pt_BR.png",
+    "source": "https://www2.ifrn.edu.br/ojs/index.php/geoconexoes/article/view/14041",
+    "fit": true
+  },
+  {
+    "slug": "chile",
+    "hash": "xxi-chile-javiera",
+    "name": "Javiera Villarino",
+    "line": [
+      "Jefa de marketing de Las Torres Patagonia, junto a Juan López en los Premios Fedetur 2024.",
+      "Head of marketing at Las Torres Patagonia, pictured with Juan López at the 2024 Fedetur Awards."
+    ],
+    "caption": [
+      "Juan López y Javiera Villarino",
+      "Juan López and Javiera Villarino"
+    ],
+    "credit": "Las Torres Patagonia",
+    "file": "https://lastorres.com/content/uploads/img-9866-768x512.jpg",
+    "source": "https://lastorres.com/noticias/las-torres-patagonia-gana-categoria-estrategia-de-marketing-turistico-del-ano-en-premios-fedetur-2024/",
+    "fit": true
+  },
+  {
+    "slug": "mexico",
+    "hash": "caso",
+    "name": "Antonio Villarino",
+    "line": [
+      "La Guía familiar de Baja California sitúa al padre de Antonio Villarino, nacido en 1895, en Todos Santos.",
+      "The Guía familiar de Baja California traces the father of Antonio Villarino, born in 1895, to Todos Santos."
+    ],
+    "caption": [
+      "Plaza de Todos Santos",
+      "Todos Santos town square"
+    ],
+    "credit": "panza.rayada",
+    "file": "gallery-todos-santos.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Plaza_Todos_Santos_BCS_-_panoramio.jpg",
+    "license": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "slug": "eeuu",
+    "hash": "sd1922",
+    "name": "Pedro Villarino",
+    "line": [
+      "En 1922 el concejo ordenó otorgarle una licencia para construir aceras y bordillos.",
+      "In 1922 the city council ordered a licence issued for him to build sidewalks and curbs."
+    ],
+    "caption": "San Diego · 1922",
+    "credit": "City of San Diego",
+    "file": "sandiego.png",
+    "source": "https://www.sandiego.gov/sites/default/files/legacy/digitalarchives/pdf/historicalocd/resolutions/resolutionbook38.pdf#page=144",
+    "photo": "sandiego",
+    "fit": true
+  },
+  {
+    "slug": "cuba",
+    "hash": "xxi-cuba-juan-pablo",
+    "name": "Juan Pablo Villarino",
+    "line": [
+      "El escritor argentino relata su recorrido de La Habana a Matanzas. La imagen acompaña su crónica de viaje.",
+      "The Argentine writer describes travelling from Havana to Matanzas. This image accompanies his travel account."
+    ],
+    "caption": [
+      "Crónica de viaje",
+      "Travel writing"
+    ],
+    "credit": "Acróbata del Camino",
+    "file": "https://acrobatadelcamino.com/wp-content/uploads/2015/12/de-la-habana-a-matanzas.jpg",
+    "source": "https://acrobatadelcamino.com/de-la-habana-a-matanzas/"
+  },
+  {
+    "stop": "espana"
+  },
+  {
+    "slug": "peru",
+    "hash": "xxi-peru-adan",
+    "name": "Adan Nestor Oscco Villarino",
+    "line": [
+      "Su monografía de 2020 estudia las técnicas para obtener el vellón de la vicuña. La imagen ilustra la especie.",
+      "His 2020 monograph examines how vicuña fleece is collected. The photograph illustrates the species."
+    ],
+    "caption": "Vicuña · Arequipa",
+    "credit": "Alexandre Buisse",
+    "file": "gallery-vicuna.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Vicuna_near_Arequipa.jpg",
+    "license": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "slug": "filipinas",
+    "hash": "caso",
+    "name": "Edilberto Villarino",
+    "line": [
+      "El índice de matrimonios de Cebú registra su boda con Sinforosa de Gracia el 22 de octubre de 1928.",
+      "The Cebu marriage index records his wedding to Sinforosa de Gracia on 22 October 1928."
+    ],
+    "caption": "Naga · 1928",
+    "credit": "FamilySearch",
+    "file": "cebu.jpg",
+    "source": "https://www.familysearch.org/ark:/61903/1:1:FN85-D7T",
+    "photo": "cebu",
+    "fit": true
+  },
+  {
+    "slug": "uruguay",
+    "hash": "xxi-uruguay-ciro",
+    "name": "Ciro Villarino",
+    "line": [
+      "La Biblioteca del Poder Legislativo cataloga «Gente de La Tuna», su libro de 2018 sobre el balneario y sus habitantes.",
+      "The legislative library lists Gente de La Tuna, his 2018 book about the seaside town and its residents."
+    ],
+    "caption": [
+      "Palacio Legislativo, Montevideo",
+      "Legislative Palace, Montevideo"
+    ],
+    "credit": "Eduardo Ruggieri",
+    "file": "gallery-montevideo1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:PALACIO_LEGISLATIVO_01.JPG",
+    "license": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "stop": "argentina"
+  },
+  {
+    "slug": "mexico",
+    "hash": "xxi-mexico-dora",
+    "name": "Dora Luz Villarino",
+    "line": [
+      "En 2021 participó en una conversación universitaria sobre cómo la pandemia cambió el turismo.",
+      "In 2021 she joined a university discussion about how the pandemic changed tourism."
+    ],
+    "caption": [
+      "Conversación en línea · 2021",
+      "Online discussion · 2021"
+    ],
+    "credit": "Gaceta UABC",
+    "file": "https://gaceta.uabc.mx/sites/default/files/2021-04/2021-03-19%20%2831%29.png",
+    "source": "https://gaceta.uabc.mx/notas/academia/conversan-sobre-el-impacto-del-covid-19-en-el-sector-turistico",
+    "fit": true
+  },
+  {
+    "slug": "filipinas",
+    "hash": "xxi-filipinas-kristoffer",
+    "name": "Kristoffer Villarino",
+    "line": [
+      "Codirigió «Masterpiece», sobre un proyecto para pintar el techo de una iglesia en Bantayán. La foto muestra una iglesia de la isla.",
+      "He co-directed Masterpiece, about painting a church ceiling on Bantayan. The photo shows a church on the island."
+    ],
+    "caption": [
+      "Iglesia de Bantayán · Cebú",
+      "Bantayan church · Cebu"
+    ],
+    "credit": "Hbalairos",
+    "file": "gallery-bantayan.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bantayan_Church.jpg",
+    "license": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "slug": "eeuu",
+    "hash": "xxi-eeuu-juan",
+    "name": "Juan Villarino",
+    "line": [
+      "El programa de ponentes de 2025 lo presenta como miembro del equipo del distrito de Santa Cruz.",
+      "The 2025 speaker programme lists him as part of the Santa Cruz district team."
+    ],
+    "caption": "Santa Cruz · 2025",
+    "credit": "California State Parks",
+    "file": "https://www.parks.ca.gov/pages/22374/images/Juan%20Villarino.jpg",
+    "source": "https://www.parks.ca.gov/?page_id=31926",
+    "fit": true,
+    "portrait": true
+  },
+  {
+    "slug": "brasil",
+    "hash": "nota",
+    "name": "José Villarino",
+    "line": [
+      "La prensa de Río lo mencionó entre los suplentes de Independiente en 1939. La foto actual muestra el aeropuerto citado en la noticia.",
+      "Rio newspapers listed him among Independiente’s substitutes in 1939. The modern photograph shows the airport mentioned in the report."
+    ],
+    "caption": [
+      "Aeropuerto Santos Dumont",
+      "Santos Dumont Airport"
+    ],
+    "credit": "Diego Baravelli",
+    "file": "gallery-santos-dumont-airport0.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Santos_Dumont_by_Diego_Baravelli.jpg",
+    "license": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "slug": "chile",
+    "hash": "xxi-chile-fresno",
+    "name": "Joaquín Villarino Fresno",
+    "line": [
+      "En «The Shedding» trabajó sobre lienzo con acrílico, óleo, grafito y carboncillo.",
+      "His exhibition The Shedding featured canvases layered with acrylic, oil, graphite and charcoal."
+    ],
+    "caption": "The Shedding",
+    "credit": "Galería Patricia Ready",
+    "file": "https://cdn.prod.website-files.com/6550e38a73ed7d0d9a4e4333/6afb620b702a96f32638a25a_6afb61c067bc6d2088b8282a_joaquin-villarino-the-shedding.jpeg",
+    "source": "https://galeriapready.cl/exhibition/joaquin-villarino---the-shedding",
+    "fit": true
+  },
+  {
+    "slug": "uruguay",
+    "hash": "montevideo",
+    "name": "Basilio Villarino",
+    "line": [
+      "La ficha de 1898 describe un mapa de 1774. Una fecha corresponde al catálogo y la otra al mapa.",
+      "The 1898 catalogue describes a map from 1774. The two dates refer to the catalogue and the map respectively."
+    ],
+    "caption": [
+      "Catálogo · Ficha 98",
+      "Catalogue · Entry 98"
+    ],
+    "credit": "Pedro Torres Lanzas",
+    "file": "montevideo_1774.png",
+    "source": "https://www.mercaba.es/america/virreinato_de_buenos_aires_del_archivo_de_indias.pdf#page=38",
+    "photo": "montevideo1774",
+    "fit": true
+  },
+  {
+    "slug": "espana",
+    "hash": "xxi-espana-camilo",
+    "name": "Camilo Villarino Marzo",
+    "line": [
+      "En 2024 la Casa del Rey anunció su nombramiento como jefe de la institución.",
+      "In 2024 the Spanish Royal Household announced his appointment as head of the household."
+    ],
+    "caption": [
+      "Diplomacia · 2024",
+      "Diplomacy · 2024"
+    ],
+    "credit": "Reinis Inkēns · Saeima",
+    "file": "camilo-villarino-marzo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Camilo_Villarino.jpg",
+    "license": {
+      "name": "CC BY-SA 2.0",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "fit": true,
+    "portrait": true
+  },
+  {
+    "slug": "cuba",
+    "hash": "xxi-cuba-monica",
+    "name": "Mónica García-Villarino",
+    "line": [
+      "La investigadora figura como coautora de una revisión sobre péptidos antimicrobianos de invertebrados marinos.",
+      "The researcher co-authored a review of antimicrobial peptides from marine invertebrates."
+    ],
+    "caption": [
+      "Universidad de La Habana",
+      "University of Havana"
+    ],
+    "credit": "Knomrm",
+    "file": "gallery-havana.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Escaleras_Universidad_de_la_Habana.jpg",
+    "license": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "slug": "peru",
+    "hash": "xxi-peru-blanca",
+    "name": "Blanca Edith Popolizio Villarino",
+    "line": [
+      "En «Retazos de vida» evoca a su padre y el trabajo que realizó en Quincemil, en el departamento de Cusco.",
+      "In Retazos de vida she recalls her father and his work in Quincemil, in the Cusco region."
+    ],
+    "caption": "Retazos de vida · 2023",
+    "credit": "Nuestro Sur",
+    "file": "https://nuestrosur.pe/wp-content/uploads/2023/12/Texto-2do-puesto-A-2.png",
+    "source": "https://nuestrosur.pe/2023/12/04/retazos-de-vida/",
+    "fit": true
+  },
+  {
+    "slug": "argentina",
+    "hash": "caso",
+    "name": "Pablo Villarino",
+    "line": [
+      "El registro de su matrimonio en Buenos Aires menciona su lugar de origen en Galicia.",
+      "The record of his marriage in Buenos Aires names his place of origin in Galicia."
+    ],
+    "caption": "La Merced · 1789",
+    "credit": "FamilySearch",
+    "file": "partida.png",
+    "source": "https://www.familysearch.org/ark:/61903/3:1:939D-VB9V-JZ",
+    "photo": "partida",
+    "fit": true
+  },
+  {
+    "slug": "espana",
+    "hash": "r1275",
+    "name": "Pedro Lopez de Villarino",
+    "line": [
+      "El monasterio de Oseira conserva en su colección documental una mención de este nombre en 1275.",
+      "This name appears in a document from 1275 in the Oseira monastery collection."
+    ],
+    "caption": "Santa María de Oseira · 1275",
+    "credit": "Corpus Xelmírez",
+    "file": "oseira1275.jpg",
+    "source": "https://ilg.usc.gal/xelmirez/xelmirez_contexto.php?idf=73724&idt=3&procura=Villarino&corpus=notarial",
+    "photo": "oseira1275",
+    "fit": true
+  },
+  {
+    "slug": "peru",
+    "hash": "torre-tagle",
+    "name": "Domingo Villarino",
+    "line": [
+      "Su nombre aparece en un relato sobre la independencia de Trujillo. La imagen muestra el monumento de la plaza.",
+      "He appears in an account of the independence of Trujillo. The photograph shows the monument in the square."
+    ],
+    "caption": [
+      "Monumento a la Libertad, Trujillo",
+      "Freedom Monument, Trujillo"
+    ],
+    "credit": "Bernard Gagnon",
+    "file": "gallery-trujillo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Freedom_Monument%2C_Trujillo.jpg",
+    "license": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "slug": "cuba",
+    "hash": "la-moda",
+    "name": "José J. Villarino",
+    "line": [
+      "En 1829 fundó en La Habana la revista «La Moda» con Domingo del Monte. La foto muestra el Malecón actual.",
+      "In 1829 he founded La Moda in Havana with Domingo del Monte. The photograph shows the modern Malecón."
+    ],
+    "caption": [
+      "Malecón de La Habana",
+      "Havana’s Malecón"
+    ],
+    "credit": "RenaatPeeters",
+    "file": "gallery-havana0.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:DJI_0197_crp_wiki.jpg",
+    "license": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "slug": "chile",
+    "hash": "xxi-chile-gonzalo",
+    "name": "Gonzalo Eduardo Villarino Herrería",
+    "line": [
+      "El economista y escritor publicó «¿Es Chile un país sustentable?» en 2018.",
+      "The economist and writer published ¿Es Chile un país sustentable? in 2018."
+    ],
+    "caption": [
+      "Economía y literatura",
+      "Economics and literature"
+    ],
+    "credit": "Estrofas del Sur",
+    "file": "https://estrofasdelsur.cl/wp-content/uploads/2022/11/12.png",
+    "source": "https://estrofasdelsur.cl/sitio-autores/",
+    "fit": true,
+    "portrait": true
+  },
+  {
+    "slug": "filipinas",
+    "hash": "xxi-filipinas-dindin",
+    "name": "Dindin P. Villarino",
+    "line": [
+      "Su poema «Pony Ride» apareció en Bisaya en 2008. La ilustración acompaña la versión publicada en Kabisdak.",
+      "The poem Pony Ride appeared in Bisaya in 2008. This illustration accompanies the Kabisdak version."
+    ],
+    "caption": "Pony Ride · 2008",
+    "credit": "Kabisdak",
+    "file": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiaVFd7ZRoNl4wZm4kOvy1CQrka8Pq5sOSvZFM8yQnYrTTJo8q8Ofl71aR1JYebAVvrz6WIgIqphMboNqtlFdIGVdYJSqqPcrnrlyszJaPwrM_tO4HYaQg1rtxcGFBemB5sD20mQfcLZsQ/w1200-h630-p-k-no-nu/horse.jpg",
+    "source": "https://balaybalakasoy.blogspot.com/2008/05/pony-ride.html",
+    "fit": true
+  },
+  {
+    "slug": "argentina",
+    "hash": "caso",
+    "name": "Buenos Aires · 1829",
+    "line": [
+      "Pellegrini pintó la plaza cuatro décadas después de la boda de Pablo Villarino en la ciudad.",
+      "Pellegrini depicted the square four decades after Pablo Villarino married in the city."
+    ],
+    "caption": "Plaza de la Victoria",
+    "credit": "Carlos Enrique Pellegrini",
+    "file": "plaza.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:PlazaVictoriaOeste_big.jpg",
+    "photo": "plaza",
+    "fit": true
+  },
+  {
+    "slug": "eeuu",
+    "hash": "xxi-eeuu-jose",
+    "name": "José «Pepe» Villarino",
+    "line": [
+      "Su nombre figura en el directorio del Departamento de Estudios Chicanos de la Universidad Estatal de San Diego.",
+      "He appears in the directory of the Chicana and Chicano Studies Department at San Diego State University."
+    ],
+    "caption": "San Diego",
+    "credit": "San Diego State University",
+    "file": "https://aztlan.sdsu.edu/_resources/images/faculty/villarino_sm.jpg",
+    "source": "https://aztlan.sdsu.edu/faculty",
+    "fit": true,
+    "portrait": true
+  },
+  {
+    "slug": "uruguay",
+    "hash": "xxi-uruguay-andrea",
+    "name": "Andrea Villarino",
+    "line": [
+      "La Facultad de Ciencias de la Universidad de la República la incluye en su equipo de Bioquímica. La imagen muestra la universidad.",
+      "The university’s Faculty of Science lists her on its biochemistry team. The image shows the university."
+    ],
+    "caption": "Universidad de la República, Montevideo",
+    "credit": "Eduardo Ruggieri",
+    "file": "gallery-fac.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:UNIVERSIDAD_DE_LA_REPUBLICA.JPG",
+    "license": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "slug": "brasil",
+    "hash": "xxi-brasil-felipe",
+    "name": "Felipe Villarino Prieto",
+    "line": [
+      "Su tesis de maestría de 2005 en la Universidad de São Paulo estudia cómo se calcula el precio de un seguro de automóvil.",
+      "His 2005 master’s thesis at the University of São Paulo examined how car insurance premiums are calculated."
+    ],
+    "caption": "Praça do Relógio · Universidade de São Paulo",
+    "credit": "Fernando Stankuns",
+    "file": "gallery-sao.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pca_relogio_usp.jpg",
+    "license": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "slug": "mexico",
+    "hash": "caso",
+    "name": "Antonio Villarino",
+    "line": [
+      "Una guía familiar de Baja California reúne tres generaciones a partir de un nacimiento en Ensenada en 1895.",
+      "A Baja California family guide identifies three generations through an 1895 birth in Ensenada."
+    ],
+    "caption": "Ensenada · 1895",
+    "credit": "Pablo L. Martínez",
+    "file": "ensenada.png",
+    "source": "https://reto.opengate.mx/files/libros/pdf/20220330015022.pdf#page=826",
+    "photo": "ensenada",
+    "fit": true
+  },
+  {
+    "slug": "uruguay",
+    "hash": "xxi-uruguay-maria",
+    "name": "María Villarino",
+    "line": [
+      "La Asociación Uruguaya de Fútbol registra su nombre en el plantel femenino de San Jacinto Albion. La imagen corresponde al club.",
+      "The Uruguayan football association lists her on the San Jacinto Albion women’s roster. This is the club image."
+    ],
+    "caption": "San Jacinto Albion",
+    "credit": "Asociación Uruguaya de Fútbol",
+    "file": "https://www.auf.org.uy/imagenes/img_contenido/club_club/a/whatsapp-image-2026-05-05-at-20.jpeg",
+    "source": "https://www.auf.org.uy/historico-planteles/99/6/",
+    "fit": true
+  },
+  {
+    "slug": "mexico",
+    "hash": "xxi-mexico-arcelia",
+    "name": "Arcelia Galarza Villarino",
+    "line": [
+      "En Mexicali habló de cómo el certamen fomenta el interés por la investigación. La foto corresponde al encuentro.",
+      "In Mexicali she discussed how the competition encourages an interest in research. The photograph shows the event."
+    ],
+    "caption": [
+      "Concurso Científico Intercobach",
+      "Intercobach science competition"
+    ],
+    "credit": "COBACH Baja California",
+    "file": "https://www.cobachbc.edu.mx/media/fotos/2015/11/20/concursco_cientifico29.jpg",
+    "source": "https://www.cobachbc.edu.mx/inicio/noticia/2015/nov/20/realizan-con-exito-el-33-concurso-cientifico-intercobach/",
+    "fit": true
+  },
+  {
+    "slug": "brasil",
+    "hash": "casa-villarino",
+    "name": "Luis Villarino",
+    "line": [
+      "Su nieto Luis Eugenio atribuye a Luis la fundación de Casa Villarino en Río de Janeiro en 1953. La fotografía muestra la ciudad.",
+      "His grandson Luis Eugenio credits Luis with founding Casa Villarino in Rio de Janeiro in 1953. The photograph shows the city."
+    ],
+    "caption": [
+      "Río de Janeiro",
+      "Rio de Janeiro"
+    ],
+    "credit": "Rafael Rabello de Barros",
+    "file": "gallery-rio-de-janeiro0.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cidade_Maravilhosa.jpg",
+    "license": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "slug": "filipinas",
+    "hash": "nota",
+    "name": "Euseo M. Villarino",
+    "line": [
+      "El nombre de una calle de Naga quedó en el texto de esta ordenanza de 2018.",
+      "A 2018 ordinance records the naming of a street in Naga."
+    ],
+    "caption": [
+      "Cebú · 2018",
+      "Cebu · 2018"
+    ],
+    "credit": "City of Naga",
+    "file": "naga.png",
+    "source": "https://cityofnagacebu.gov.ph/wp-content/uploads/2025/03/ORDINANCE-NO.-2018-025.pdf#page=1",
+    "photo": "naga",
+    "fit": true
+  },
+  {
+    "slug": "peru",
+    "hash": "nota",
+    "name": "Domingo Villarino",
+    "line": [
+      "Un artículo de Cristina Mazzeo sobre el comercio del Pacífico menciona a Domingo Villarino en Trujillo.",
+      "Cristina Mazzeo’s article on Pacific trade mentions Domingo Villarino in Trujillo."
+    ],
+    "caption": "Macrohistoria · 2023",
+    "credit": "Cristina Mazzeo",
+    "file": "trujillo.png",
+    "source": "https://www.macrohistoria.com/index.php/mch/article/download/Mazzeo-Callao-PacificoNorte/version/49/Mazzeo-Callao-PacificoNorte/216#page=11",
+    "photo": "trujillo",
+    "fit": true
+  },
+  {
+    "slug": "chile",
+    "hash": "fichas",
+    "name": "José Joaquín Villarino Cabezón",
+    "line": [
+      "Profesor de física y matemáticas, fue también ministro de Industrias y Obras Públicas.",
+      "A physics and mathematics teacher who also served as minister of industry and public works."
+    ],
+    "caption": [
+      "Retrato de 1910 · Dominio público",
+      "1910 portrait · Public domain"
+    ],
+    "credit": "Biblioteca del Congreso Nacional de Chile",
+    "file": "retrato.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:JJVillarinoCabezon.jpg",
+    "photo": "retrato",
+    "fit": true,
+    "portrait": true
+  },
+  {
+    "slug": "argentina",
+    "hash": "caso",
+    "name": [
+      "Una tertulia en Buenos Aires",
+      "A gathering in Buenos Aires"
+    ],
+    "line": [
+      "Pellegrini retrató la vida social porteña hacia 1831. No se ha identificado a ningún Villarino en la escena.",
+      "Pellegrini depicted social life in Buenos Aires around 1831. No Villarino has been identified in this scene."
+    ],
+    "caption": "Tertulia porteña",
+    "credit": "Carlos Enrique Pellegrini",
+    "file": "tertulia.jpg",
+    "source": "https://www.chivilcoy.gov.ar/files/contenidos/1331864236_calderonlopezsoaresvillarino.pdf#page=9",
+    "photo": "tertulia",
+    "fit": true
+  },
+  {
+    "slug": "cuba",
+    "hash": "nota",
+    "name": [
+      "La Habana · 1909",
+      "Havana · 1909"
+    ],
+    "line": [
+      "¿Villarino o Villariño? La grafía del segundo apellido de Flaviano Fontanete sigue en duda en esta página.",
+      "Villarino or Villariño? The spelling of Flaviano Fontanete’s second surname is uncertain on this page."
+    ],
+    "caption": [
+      "Asiento 382",
+      "Entry 382"
+    ],
+    "credit": "Gaceta de Madrid",
+    "file": "habana.png",
+    "source": "https://www.boe.es/gazeta/dias/1909/04/20/pdfs/D01105-01132.pdf#page=15",
+    "photo": "habana",
+    "fit": true
+  },
+  {
+    "slug": "espana",
+    "hash": "caso",
+    "name": "Juan Villarino Salgado",
+    "line": [
+      "El Portal de Archivos Españoles documenta la actividad del pintor en Astorga en 1741.",
+      "The Spanish archives portal documents the painter’s work in Astorga in 1741."
+    ],
+    "caption": "Astorga · 1741",
+    "credit": "PARES",
+    "file": "astorga.jpg",
+    "source": "https://pares.mcu.es/ParesBusquedas20/catalogo/autoridad/66392",
+    "photo": "astorga",
+    "fit": true
+  },
+  {
+    "slug": "eeuu",
+    "hash": "sd1930",
+    "name": "Ralph Villarino",
+    "line": [
+      "Una columna del directorio de hogares de San Diego conserva su nombre en 1930.",
+      "A column in the 1930 San Diego household directory preserves his name."
+    ],
+    "caption": "San Diego · 1930",
+    "credit": "San Diego Householders Directory",
+    "file": "ralph.png",
+    "source": "https://www.sandiego.gov/sites/default/files/1930_city_directory_book_part3.pdf#page=4",
+    "photo": "ralph",
+    "fit": true
+  }
+]

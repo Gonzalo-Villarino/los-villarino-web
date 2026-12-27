@@ -1,3 +1,4 @@
+import { SuggestionForm } from "./SuggestionForm";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Compass, Mail, Maximize2, Search, Shuffle } from "lucide-react";
@@ -42,7 +43,7 @@ export function Hero() {
         </div>
         <a className="intro-contact ui" href="#aportar">
           <Mail size={16} aria-hidden />
-          {ui("Sugerir un nombre o una historia", "Suggest a name or story")}
+          {ui("Sugerir un Villarino", "Suggest a Villarino")}
         </a>
       </div>
       <figure className="enter enter-2 portview">
@@ -366,28 +367,18 @@ export function Contribute() {
         </p>
         <p className="ui">
           {ui(
-            "Para proponer una entrada o corregir un dato, basta con enviar por correo el nombre, el país y, si se conoce, un enlace a una fuente pública.",
-            "To suggest an entry or correct a detail, email the name, the country and a link to a public source if available.",
-          )}
-        </p>
-        <p className="ui">
-          {ui(
-            "Para incluir a una persona viva se pide su permiso. Los documentos privados y los datos personales sensibles deben quedar fuera del correo.",
-            "Please get permission before suggesting a living person. Please leave private records and sensitive personal details out of the email.",
-          )}
+            "Para corregir o retirar una ficha, escribe al editor.",
+            "To correct or remove an entry, email the editor.",
+          )}{" "}
+          <a
+            className="src-link"
+            href={"mailto:" + editor.email + "?subject=" + encodeURIComponent(subject)}
+          >
+            {editor.email} ↗
+          </a>
         </p>
       </div>
-      <div className="contribute-contact ui">
-        <span>{ui("Contacto del editor", "Contact the editor")}</span>
-        <strong>{editor.name}</strong>
-        <a
-          className="action solid"
-          href={"mailto:" + editor.email + "?subject=" + encodeURIComponent(subject)}
-        >
-          <Mail size={18} aria-hidden />
-          {editor.email}
-        </a>
-      </div>
+      <SuggestionForm />
     </section>
   );
 }

@@ -38,6 +38,10 @@ How much does the choice of countries change a comparison? The ten archive count
 | [Open a gallery image](https://los-villarino.lovable.app/?lang=en&slide=12#villarino-en-el-mapa) | The [gallery](src/components/archive/PlaceStories.tsx) supports shareable slides, manual controls and reduced motion. Each image leads to a country entry and a credit. |
 | [Look up a Y chromosome marker](https://los-villarino.lovable.app/ciencia?lang=en#csv) | Enter **M183**, **Page33** or **rs2032600**. The [lookup tool](src/routes/ciencia.tsx) resolves all three to the same row in an English reference table. |
 
+## Community contributions
+
+The [bilingual suggestion form](src/components/archive/SuggestionForm.tsx) collects a name, country and public source. A [private review queue](workers/suggestions.md) separates editorial approval from publication. The reader map has its own database.
+
 ## Scientific scope
 
 The [case study](https://los-villarino.lovable.app/ciencia?lang=en#marcadores) uses selected results from one participant's 2015 genotyping test. Three sites have reported calls. A fourth, M145, illustrates an inferred ancestral branch. The [759-row CSV](public/data/PhyloTree_Y_SNP.csv) is a marker reference based on [PhyloTree Y](https://phylotree.org/Y/marker_list.htm), separate from the participant's data.

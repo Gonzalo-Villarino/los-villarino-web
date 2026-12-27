@@ -303,7 +303,7 @@ it("lists Gonzalo Pizarro once in Chile without changing the separate ranking", 
       "Google Scholar",
     ]);
     for (const institution of [
-      "Valparaíso",
+      "PUCV",
       "Cornell",
       "North Carolina State University",
       "Yale",

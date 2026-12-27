@@ -19,6 +19,21 @@ describe.each([
   { query: "", label: "Inicio", back: "Cronología" },
   { query: "?lang=en", label: "Home", back: "Timeline" },
 ])("archive navigation in $label", ({ query, label, back }) => {
+  it("requires a source and permission for private suggestions in both directories and on the homepage", async () => {
+    for (const path of ["/", "/siglo-xxi", "/paises/espana"]) {
+      const page = await renderAt(path + query);
+      const form = page.querySelector("form.suggest-card")!;
+      expect(form.textContent).toContain(query ? "Submit for review" : "Enviar para revisión");
+      expect(form.querySelector('input[name="source"][type="url"][required]')).toBeTruthy();
+      expect(form.querySelector('input[name="permission"][required]')).toBeTruthy();
+      if (path === "/paises/espana") {
+        expect(form.querySelector('input[name="country"]')?.getAttribute("value")).toBe(
+          query ? "Spain" : "España",
+        );
+      }
+    }
+  });
+
   it("explains how to interpret country and worldwide profile counts", async () => {
     for (const route of ["/paises/argentina", "/siglo-xxi"]) {
       const page = await renderAt(route + query);

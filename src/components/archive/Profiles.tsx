@@ -1,3 +1,5 @@
+import { SuggestionForm } from "./SuggestionForm";
+import { editor } from "@/data/editor";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Search, Plus, X } from "lucide-react";
@@ -78,31 +80,35 @@ export function PeopleSearch({
   );
 }
 export function Suggest({ slug }: { slug?: CountrySlug | undefined }) {
-  const { ui, t } = useLang();
+  const { ui } = useLang();
   return (
     <details className="dir-suggest ui">
       <summary>
-        <Plus size={18} aria-hidden />{" "}
-        {ui("Sugerir, corregir o retirar una ficha", "Suggest, correct or remove an entry")}
+        <Plus size={18} aria-hidden /> {ui("Sugerir un Villarino", "Suggest a Villarino")}
       </summary>
+      <SuggestionForm slug={slug} />
       <p>
-        {ui(
-          "Para incorporar una historia, basta indicar el nombre, el país y un enlace a una fuente pública. Para proponer a una persona viva, se pide su permiso de antemano. También se pueden solicitar correcciones o el retiro de una ficha sin enviar datos privados.",
-          "A name, a country and a link to a public source are enough to suggest a story. For a living person, please ask their permission first. Corrections or removal can also be requested without sending private details.",
-        )}
+        <a
+          className="src-link"
+          href={
+            "mailto:" +
+            editor.email +
+            "?subject=" +
+            encodeURIComponent(
+              ui(
+                "Archivo Villarino · Corrección o retiro",
+                "Villarino Archive · Correction or removal",
+              ),
+            )
+          }
+        >
+          {ui(
+            "Solicitar una corrección o el retiro de una ficha",
+            "Request a correction or removal",
+          )}{" "}
+          ↗
+        </a>
       </p>
-      <p>
-        {ui("Asunto sugerido", "Suggested subject")} ·{" "}
-        <strong>Archivo Villarino{slug ? " · " + t(countryName(slug)) : ""}</strong>
-      </p>
-      <a
-        className="src-link"
-        target="_blank"
-        rel="noopener noreferrer"
-        href="https://gonzalovillarino.com/#contact"
-      >
-        {ui("Contacto del editor", "Contact the editor")} ↗
-      </a>
     </details>
   );
 }

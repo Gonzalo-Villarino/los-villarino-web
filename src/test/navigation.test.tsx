@@ -54,6 +54,83 @@ describe.each([
     expect(note?.nextElementSibling?.classList.contains("actions")).toBe(true);
   });
 
+  it("separates the four-generation paternal line from the single DNA result", async () => {
+    const page = await renderAt("/ciencia" + query);
+    const example = page.querySelector("#por-que-y .paternal-example")!;
+    const tree = example.querySelector("figure.paternal-tree")!;
+    expect([...tree.querySelectorAll("ol li b")].map((n) => n.textContent)).toEqual([
+      "Joaquín Villarino Galán",
+      "Hernán Villarino Ramírez",
+      "Gonzalo Eduardo Villarino Herrería",
+      "Gonzalo Hernan Villarino Pizarro",
+    ]);
+    expect(tree.querySelectorAll(".generation-result")).toHaveLength(1);
+    expect(tree.querySelector("li:last-child .generation-result")?.textContent).toContain("E-M183");
+    expect(tree.querySelector("li:first-child .generation-role")?.textContent).toBe(
+      query ? "Paternal great-grandfather" : "Bisabuelo paterno",
+    );
+    expect(example.textContent).toContain(
+      query ? "occasional mutations" : "mutaciones ocasionales",
+    );
+    expect(example.textContent).toContain(query ? "would also be expected" : "cabe esperar");
+    expect(example.textContent).toContain(
+      query
+        ? "no DNA results from either man"
+        : "no cuenta con resultados de ADN de ninguno de los dos",
+    );
+    expect(
+      example.querySelector(
+        'a[href="https://www.genome.gov/about-genomics/fact-sheets/Y-Chromosome-facts"]',
+      ),
+    ).toBeTruthy();
+    expect(example.querySelector('a[href*="/paises/chile"][href$="#arbol"]')).toBeTruthy();
+  });
+
+  it("shows both limits of E-M183 with clearly fictional examples", async () => {
+    const page = await renderAt("/ciencia" + query);
+    const example = page.querySelector("#por-que-y #apellido-y-adn")!;
+    expect(example.querySelector(".over")?.textContent).toBe(
+      query ? "Two fictional examples" : "Dos ejemplos ficticios",
+    );
+    const cases = example.querySelectorAll(".science-pair > div");
+    expect(cases).toHaveLength(2);
+    const cousins = cases[0]!.textContent;
+    expect(cousins).toContain("Juan Villarino González");
+    expect(cousins).toContain("Diego Villarino Rojas");
+    expect(cousins).toContain(query ? "first cousins" : "primos hermanos");
+    expect(cousins).toContain(
+      query ? "only one belongs to E-M183" : "solo uno pertenezca a E-M183",
+    );
+    const match = cases[1]!.textContent;
+    expect(match).toContain(query ? "thousands of years ago" : "hace miles de años");
+    expect(match).toContain(
+      query ? "can’t establish a recent family relationship" : "no demuestra un parentesco reciente",
+    );
+    expect(example.querySelector('a[href*="bcn.cl/leychile/"][href$="21334"]')).toBeTruthy();
+    expect(example.querySelector('a[href*="medlineplus.gov/"]')).toBeTruthy();
+    expect(example.querySelector('a[href$="s41598-017-16271-y"]')).toBeTruthy();
+  });
+
+  it("distinguishes the Buenos Aires record from a hypothetical family connection", async () => {
+    const page = await renderAt("/ciencia" + query);
+    const example = page.querySelector("#chile-argentina")!;
+    const story = example.textContent;
+    for (const word of [
+      "Francisco Villarino Doupuy",
+      "Buenos Aires",
+      "Santiago",
+      "1828",
+      "E-M183",
+    ]) {
+      expect(story).toContain(word);
+    }
+    expect(story).toContain(query ? "If two families could" : "Si dos familias pudieran");
+    expect(story).toContain(query ? "A third branch" : "Para incluir a una tercera");
+    expect(example.querySelector('a[href$="FJ1N-5JG"]')).toBeTruthy();
+    expect(example.querySelector('a[href*="/paises/chile"][href$="#historia"]')).toBeTruthy();
+    expect(example.querySelector('a[href*="/paises/argentina"][href$="#vigo"]')).toBeTruthy();
+  });
+
   it("keeps the house link outside the menu and returns to each year in the same language", async () => {
     const spain = await renderAt("/paises/espana" + query + "#r1358");
     const home = await renderAt("/" + query);
@@ -124,17 +201,41 @@ it("opens specific slideshow images without losing their language or credit", as
   );
 });
 
-it("explains common ancestors and the dates of the four branches in both languages", async () => {
+it("distinguishes known relatives from a hypothetical origin for the surname", async () => {
   for (const lang of ["", "?lang=en"]) {
     const page = await renderAt("/ciencia" + lang);
     expect(page.querySelector("#adn h2")?.textContent).toContain(
-      lang ? "does not prove kinship" : "no demuestra parentesco",
+      lang ? "doesn’t necessarily mean" : "no implica necesariamente un parentesco",
     );
     const scope = page.querySelector("#adn .reply")?.textContent;
-    expect(scope).toContain(lang ? "common ancestor" : "antepasado común");
-    expect(scope).toContain(
+    expect(scope).toContain(lang ? "share known ancestors" : "comparten antepasados conocidos");
+    expect(scope).toContain(lang ? "yet to be documented" : "todavía no se han documentado");
+    expect(scope).toContain(lang ? "no proof that every" : "no se ha demostrado");
+    const origin = page.querySelector("#adn #origen-del-apellido")!;
+    expect(origin.querySelector("figure .over")?.textContent).toBe(
+      lang ? "Hypothetical example" : "Ejemplo hipotético",
+    );
+    expect(origin.querySelector("figure h3")?.textContent).toContain("500");
+    expect([...origin.querySelectorAll("figure li")].map((item) => item.textContent)).toEqual(
+      lang
+        ? ["Philippines", "Argentina", "Chile", "Mexico"]
+        : ["Filipinas", "Argentina", "Chile", "México"],
+    );
+    expect(origin.querySelector("figcaption")?.textContent).toContain(
+      lang ? "does not depict a documented" : "no representa una ruta migratoria documentada",
+    );
+    expect(origin.textContent).toContain(lang ? "independently" : "de forma independiente");
+    expect(origin.textContent).toContain(
       lang ? "cannot establish or rule out" : "no se puede confirmar ni descartar",
     );
+    expect(origin.querySelector('a[href*="/paises/chile"][href$="#arbol"]')).toBeTruthy();
+    expect(origin.querySelector('a[href$="#apellido-y-adn"]')).toBeTruthy();
+  }
+});
+
+it("explains common ancestors and the dates of the four branches in both languages", async () => {
+  for (const lang of ["", "?lang=en"]) {
+    const page = await renderAt("/ciencia" + lang);
     expect(page.getElementById("por-que-y")?.textContent).toContain(
       lang ? "common ancestors" : "antepasados comunes",
     );

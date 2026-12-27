@@ -928,6 +928,195 @@
 .arch .letterpair b {
   font-weight: 400;
 }
+.science .surname-origin,
+.science .paternal-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  margin: 1.4rem 0 2rem;
+}
+@media (min-width: 900px) {
+  .science .surname-origin,
+  .science .paternal-example {
+    grid-template-columns: 1.12fr 1fr;
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+.science .surname-branches {
+  background: linear-gradient(135deg, #e1f1ff, #e1f8ed);
+  border-radius: var(--panel-radius);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  text-align: center;
+  text-wrap: balance;
+}
+.surname-branches ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 2.25rem 0 1rem;
+  color: var(--teal);
+  font: 600 clamp(0.82rem, 1.1vw, 1rem)/1.4 var(--font-sans);
+}
+.surname-branches ul::before,
+.surname-branches ul::after,
+.surname-branches li::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: 1rem;
+  border-left: 1px solid currentColor;
+}
+.surname-branches ul::before {
+  bottom: calc(100% + 1rem);
+}
+.surname-branches ul::after {
+  left: 12.5%;
+  right: 12.5%;
+  border: 0;
+  border-top: 1px solid currentColor;
+}
+.surname-branches li {
+  position: relative;
+  padding-top: 0.4rem;
+}
+.surname-branches :is(p, figcaption) {
+  margin-inline: auto;
+}
+@media (max-width: 480px) {
+  .surname-branches ul {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    margin: 1rem auto;
+    width: fit-content;
+    border-left: 1px solid currentColor;
+    font-size: 0.95rem;
+  }
+  .surname-branches ul::before,
+  .surname-branches ul::after {
+    display: none;
+  }
+  .surname-branches li {
+    padding: 0.25rem 0 0.25rem 1.5rem;
+  }
+  .surname-branches li::before {
+    left: 0;
+    bottom: 50%;
+    height: 0;
+    width: 1rem;
+    border-top: 1px solid currentColor;
+  }
+}
+.science .paternal-explanation p {
+  max-width: none;
+  text-wrap: pretty;
+}
+.science .paternal-explanation p.lead {
+  margin-bottom: 0;
+}
+.science .paternal-explanation .refs {
+  margin-top: 0.85rem;
+}
+.science .paternal-tree {
+  border-radius: var(--panel-radius);
+  background: linear-gradient(150deg, #fff, #f2f8ff 68%, #e5f8f1);
+  box-shadow: var(--panel-shadow);
+  padding: clamp(1.15rem, 2.4vw, 2rem);
+}
+.science .paternal-tree figcaption {
+  margin: 0 0 1.1rem;
+}
+.paternal-tree ol {
+  display: grid;
+  gap: 1.45rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.paternal-tree li {
+  position: relative;
+  padding-left: 2.1rem;
+  line-height: 1.2;
+}
+.paternal-tree li::before {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: 0.25rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+  background: var(--paper);
+}
+.paternal-tree li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.12rem;
+  bottom: -0.98rem;
+  left: 0.25rem;
+  width: 0.75rem;
+  background: var(--teal);
+  clip-path: polygon(44% 0, 56% 0, 56% calc(100% - 0.43rem), 91% calc(100% - 0.66rem), 100% calc(100% - 0.53rem), 50% 100%, 0 calc(100% - 0.53rem), 9% calc(100% - 0.66rem), 44% calc(100% - 0.43rem));
+}
+.paternal-tree b {
+  display: block;
+  margin-top: 0.18rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.52vw, 1.36rem);
+  font-weight: 540;
+  text-wrap: balance;
+}
+.paternal-tree .generation-role,
+.paternal-tree .generation-result {
+  display: block;
+  font: 550 0.85rem/1.25 var(--font-sans);
+  color: var(--teal);
+}
+.paternal-tree .participant::before {
+  background: #087458;
+  border-color: #087458;
+  box-shadow: 0 0 0 4px #0874581c;
+}
+.paternal-tree .participant span {
+  color: #075943;
+}
+.paternal-tree .generation-result {
+  display: inline-block;
+  margin-top: 0.55rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 1rem;
+  background: #d0f2e3;
+  font-weight: 650;
+}
+.science .kinship-example {
+  background: var(--paper);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+  padding: clamp(1.2rem, 3vw, 2.4rem);
+  margin-block: 1.5rem 2.25rem;
+}
+.science .kinship-example h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  margin-bottom: 1rem;
+}
+.kinship-story {
+  display: grid;
+  gap: 1rem;
+}
+.kinship-story strong {
+  color: var(--teal);
+}
+.kinship-story p {
+  text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .kinship-story {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+}
 .arch .ytrace {
   display: flex;
   flex-wrap: wrap;

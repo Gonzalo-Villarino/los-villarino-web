@@ -1,6 +1,21 @@
+import coverage from "@/data/surname-coverage-v2.json";
+
+export const spellings = coverage.spellings;
+export const provinces = coverage.argentina;
+export const provincialFile =
+  "https://github.com/bmauriciob/dataBase/blob/330ac62bbbf148936e27c568198af89df6c625b5/apellidos_cantidad_personas_provincia.csv";
+const estimate = {
+  kind: "estimate",
+  year: 2014,
+  provider: "Forebears",
+  unit: "Estimated surname bearers (selected spellings)",
+} as const;
+
 export const sources = [
   {
     place: "espana",
+    kind: "census",
+    column: "es_2025",
     country: "Spain",
     year: 2025,
     provider: "INE",
@@ -9,6 +24,8 @@ export const sources = [
   },
   {
     place: "brasil",
+    kind: "census",
+    column: "br_2022",
     country: "Brazil",
     year: 2022,
     provider: "IBGE",
@@ -17,17 +34,86 @@ export const sources = [
   },
   {
     place: "eeuu",
+    kind: "census",
+    column: "us_2020",
     country: "United States",
     year: 2020,
     provider: "U.S. Census Bureau",
     unit: "Last name",
     url: "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
   },
+  {
+    place: "argentina",
+    country: "Argentina",
+    column: "ar_2021",
+    kind: "subtotal",
+    year: 2021,
+    provider: "RENAPER",
+    unit: "Subtotal of published provincial rows",
+    url: "https://www.datos.gob.ar/dataset/renaper-distribucion-apellidos-argentina/archivo/renaper_2.3",
+  },
+  {
+    ...estimate,
+    place: "uruguay",
+    country: "Uruguay",
+    column: "uy_2014",
+    url: "https://forebears.io/uruguay/surnames",
+  },
+  {
+    ...estimate,
+    place: "mexico",
+    country: "Mexico",
+    column: "mx_2014",
+    url: "https://forebears.io/mexico/surnames",
+  },
+  {
+    ...estimate,
+    place: "chile",
+    country: "Chile",
+    column: "cl_2014",
+    url: "https://forebears.io/chile/surnames",
+  },
+  {
+    ...estimate,
+    place: "peru",
+    country: "Peru",
+    column: "pe_2014",
+    url: "https://forebears.io/peru/surnames",
+  },
+  {
+    ...estimate,
+    place: "cuba",
+    country: "Cuba",
+    column: "cu_2014",
+    url: "https://forebears.io/cuba/surnames",
+  },
+  {
+    ...estimate,
+    place: "filipinas",
+    country: "Philippines",
+    column: "ph_2014",
+    url: "https://forebears.io/philippines/surnames",
+  },
 ] as const;
 
-export const indexPath = "/data/surnames-v1.tsv.gz";
-export const spellings = 372032;
+export const indexPath = "/data/surnames-v2.tsv.gz";
 type Source = (typeof sources)[number];
+export const coverageCount = (source: Source) => coverage.columns[source.column];
+export function method(source: Source, en: boolean) {
+  if (source.kind === "estimate") return en ? "Estimate" : "Estimación";
+  if (source.kind === "subtotal") return en ? "Provincial subtotal" : "Subtotal provincial";
+  return en ? "Census" : "Censo";
+}
+
+export function sourceLink(source: Source, key: string) {
+  if (
+    source.kind === "estimate" &&
+    ["VILLARINO", "GARCIA", "SMITH", "WANG", "PIZARRO"].includes(key)
+  )
+    return "https://forebears.io/surnames/" + key.toLowerCase();
+  return source.url;
+}
+
 export type Comparison = {
   label: string;
   rows: { source: Source; key: string; count: number | null; reference: number }[];
@@ -37,7 +123,7 @@ export function parseIndex(text: string) {
   const rows = text.split("\n");
   if (
     rows.length !== spellings + 2 ||
-    rows[0] !== "surname\tes_2025\tbr_2022\tus_2020" ||
+    rows[0] !== ["surname", ...sources.map((s) => s.column)].join("\t") ||
     rows.at(-1) !== ""
   ) {
     throw new Error("Unexpected surname index");
@@ -89,26 +175,35 @@ export function normalizeName(input: string) {
 }
 
 function keysFor(input: string) {
-  // Spain distinguishes Ñ and Ç. The Americas tables use unaccented A–Z.
+  // Spain distinguishes Ñ and Ç. Brazil and the US use unaccented A–Z.
   const es = input
     .normalize("NFD")
     .replace(/N\u0303/g, "Ñ")
     .replace(/C\u0327/g, "Ç")
     .replace(/\p{M}/gu, "");
   const latin = es.replace(/Ñ/g, "N").replace(/Ç/g, "C");
-  return [es, latin.replace(/['·]/g, ""), latin.replace(/[ '·-]/g, "")];
+  return { es, br: latin.replace(/['·]/g, ""), us: latin.replace(/[ '·-]/g, "") };
 }
 
 export function compareName(index: string[], input: string): Comparison | "same" | "missing" {
   const name = normalizeName(input);
-  const keys = keysFor(name);
-  if (!/^[A-ZÑÇ][A-ZÑÇ '·-]*$/.test(keys[0]!) || !/^\p{L}[\p{L} '·-]*$/u.test(name))
-    return "missing";
-  if (keys[0] === "VILLARINO") return "same";
+  const { es, br, us } = keysFor(name);
+  if (!/^[A-ZÑÇ][A-ZÑÇ '·-]*$/.test(es) || !/^\p{L}[\p{L} '·-]*$/u.test(name)) return "missing";
+  if (es === "VILLARINO") return "same";
   const base = find(index, "VILLARINO");
-  if (!base) throw new Error("Missing reference");
+  if (!base || sources.some((_, i) => !(Number(base[i + 1]) > 0)))
+    throw new Error("Missing reference");
+  // Preserve an exact RENAPER spelling such as MÜLLER before trying MULLER.
+  const exact = name !== es ? find(index, name) : undefined;
   const rows = sources.map((source, i) => {
-    const key = keys[i]!;
+    const key =
+      source.place === "brasil"
+        ? br
+        : source.place === "eeuu"
+          ? us
+          : source.place === "argentina" && exact?.[i + 1]
+            ? name
+            : es;
     const cell = find(index, key)?.[i + 1];
     return { source, key, count: cell ? Number(cell) : null, reference: Number(base[i + 1]) };
   });
@@ -130,11 +225,15 @@ export function comparisonCsv(pair: Comparison) {
       count,
       count === null ? "Not listed" : "Listed",
       source.provider,
-      source.url,
+      sourceLink(source, key),
+      sourceLink(source, "VILLARINO"),
+      method(source, true),
+      coverageCount(source),
+      source.kind === "subtotal" ? provincialFile : "",
     ].join(","),
   );
   return [
-    "country,year,measure,reference,reference_count,comparison,lookup_key,comparison_count,status,provider,source_url",
+    "country,year,measure,reference,reference_count,comparison,lookup_key,comparison_count,status,provider,source_url,reference_url,method,indexed_spellings,archived_file",
     ...records,
     "",
   ].join("\r\n");

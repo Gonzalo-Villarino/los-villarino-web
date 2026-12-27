@@ -1,10 +1,54 @@
-# Comparing surnames in national censuses
+# Comparing surnames across ten countries
 
-[Try the bilingual search](https://los-villarino.lovable.app/estadisticas?lang=en#grafico) · [Download the frozen national index](../public/data/surnames-v1.tsv.gz) · [Build script](build_surname_index.py) · [Tests](../src/test/surname-lookup.test.ts)
+[Try the bilingual search](https://los-villarino.lovable.app/estadisticas?lang=en#grafico) · [Frozen index v2](../public/data/surnames-v2.tsv.gz) · [Build script](build_surname_extension.py) · [Tests](../src/test/surname-lookup.test.ts)
 
-Version 1 contains **372,032 distinct source spellings** after combining three national tables by exact uppercase spelling. A spelling can occur in several tables. The search field accepts a surname and compares its published count with Villarino within each country. The input stays in the browser and never becomes part of the request URL.
+Version 2 combines **444,623 distinct spellings**. A spelling can occur in several countries. Each result pairs Villarino with the requested name within one source and year. The browser downloads the same static index on the first search regardless of the input. The search term stays on the device.
 
-## Sources and scope
+## Reading the results
+
+The first three columns retain the national census tables described below. Argentina adds provincial subtotals. The final six columns contain selected estimates. The provider, year, lookup spelling, number of searchable spellings and source links accompany each row in the English CSV. An empty comparison field with the status `Not listed` means no count was available in that selection. It cannot establish absence in the population.
+
+| Additional source | Year | Spellings in this index | Villarino | Measure |
+| --- | --- | ---: | ---: | --- |
+| [Argentina, RENAPER](https://www.datos.gob.ar/dataset/renaper-distribucion-apellidos-argentina/archivo/renaper_2.3) | 2021 | 136,770 | 1,398 | Sum of published provincial rows |
+| [Uruguay, Forebears](https://forebears.io/uruguay/surnames) | 2014 | 204 | 174 | Estimated bearers |
+| [Mexico, Forebears](https://forebears.io/mexico/surnames) | 2014 | 204 | 1,175 | Estimated bearers |
+| [Chile, Forebears](https://forebears.io/chile/surnames) | 2014 | 203 | 74 | Estimated bearers |
+| [Peru, Forebears](https://forebears.io/peru/surnames) | 2014 | 203 | 134 | Estimated bearers |
+| [Cuba, Forebears](https://forebears.io/cuba/surnames) | 2014 | 204 | 124 | Estimated bearers |
+| [Philippines, Forebears](https://forebears.io/philippines/surnames) | 2014 | 204 | 5,232 | Estimated bearers |
+
+### Argentina
+
+The input is a [versioned copy of the December 2021 RENAPER table](https://github.com/bmauriciob/dataBase/blob/330ac62bbbf148936e27c568198af89df6c625b5/apellidos_cantidad_personas_provincia.csv). Credit goes to Dirección Nacional de Población, RENAPER, [Datos Argentina](https://www.datos.gob.ar/dataset/renaper-distribucion-apellidos-argentina) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The builder filters out 32 malformed or unsupported spellings with irregular spacing or punctuation. It sums the remaining rows by exact spelling. Argentina uses the exact uppercase spelling where present, then the Spanish lookup key. MÜLLER and MULLER have separate rows.
+
+The source omits small provincial counts. Its description specifies more than ten bearers, although some published rows contain exactly ten. The index keeps these rows. A further 3,121 surname and jurisdiction combinations have repeated entries in the city of Buenos Aires. The published rows are added as given. The sum cannot be interpreted as a national count of unique people.
+
+Each Villarino jurisdiction has one published row. Buenos Aires Province (908), Buenos Aires City (204), Santa Fe (102), Río Negro (44), Córdoba (43), Entre Ríos (43), Neuquén (24), Chubut (18) and San Luis (12) sum to **1,398**. The earlier [2014 estimate of 1,691](https://forebears.io/surnames/villarino) uses a different method. Comparing these two values cannot establish a population trend.
+
+### Selected country estimates
+
+The [frozen comparison matrix](selected-estimates-2014.csv) contains 1,200 selected numeric values across 517 spellings from the six country tables above. Candidate spellings came from the 500 highest counts in each of the first four sources plus regional examples and compound surnames. For each country, the first 200 matching spellings in the country table were retained. This selection favors common spellings shared across sources. It cannot measure national surname diversity or relative search coverage.
+
+The [original five-surname data](../public/data/forebears-2014-v1.csv) supply the estimates for Villarino, Garcia, Pizarro, Smith and Wang. The builder checks every overlap before adding missing entries. See the [Forebears methodology](https://forebears.io/about/name-distribution-and-demographics). Future revisions of online sources do not silently change this snapshot.
+
+## Reproducing version 2
+
+Python 3.10 or later and the standard library are sufficient. From the repository root, use the pinned input below or an identical local copy. The builder verifies all four input digests before writing the index and [coverage metadata](../src/data/surname-coverage-v2.json).
+
+```sh
+curl -fL https://raw.githubusercontent.com/bmauriciob/dataBase/330ac62bbbf148936e27c568198af89df6c625b5/apellidos_cantidad_personas_provincia.csv -o /tmp/renaper-2021.csv
+python3 analysis/build_surname_extension.py /tmp/renaper-2021.csv
+gzip -dc public/data/surnames-v2.tsv.gz | shasum -a 256
+# fa88fe81282c865e9a2058fc42ca5ddbfec62117611eb2c8b9db1d28ae7b04f9
+npm test
+```
+
+## Original three census tables
+
+[Frozen v1 index](../public/data/surnames-v1.tsv.gz) · [Original build script](build_surname_index.py)
+
+Version 1 contains 372,032 distinct spellings. These three columns are preserved in version 2.
 
 | National table | Reference date | Published spellings used | Villarino | Count definition |
 | --- | --- | ---: | ---: | --- |
@@ -41,4 +85,4 @@ npm test
 
 The builder checks each input digest, rejects duplicates and verifies each national coverage total and Villarino count. Publishers may replace the files at their original URLs. If a source changes, preserve the existing index and make a separately dated version. The checksum covers the decompressed TSV so different gzip implementations can be compared.
 
-The site loads the compressed file on first search. Plotly draws paired bars with two scales and the HTML table keeps all three rows visible. The eleven-country graph uses the separately prepared R and ggplot2 traces.
+Plotly draws paired bars with linear and logarithmic scales. The HTML table in version 2 keeps all ten rows visible. The eleven-country graph uses the separately prepared R and ggplot2 traces.

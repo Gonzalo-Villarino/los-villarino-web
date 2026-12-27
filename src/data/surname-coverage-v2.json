@@ -1,0 +1,26 @@
+{
+  "spellings": 444623,
+  "columns": {
+    "es_2025": 86512,
+    "br_2022": 201601,
+    "us_2020": 156621,
+    "ar_2021": 136770,
+    "uy_2014": 204,
+    "mx_2014": 204,
+    "cl_2014": 203,
+    "pe_2014": 203,
+    "cu_2014": 204,
+    "ph_2014": 204
+  },
+  "argentina": {
+    "Buenos Aires": 908,
+    "Ciudad de Buenos Aires": 204,
+    "Santa Fe": 102,
+    "Río Negro": 44,
+    "Córdoba": 43,
+    "Entre Ríos": 43,
+    "Neuquén": 24,
+    "Chubut": 18,
+    "San Luis": 12
+  }
+}

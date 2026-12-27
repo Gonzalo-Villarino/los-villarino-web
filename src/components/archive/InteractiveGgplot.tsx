@@ -4,7 +4,7 @@ import charts from "@/data/ggplot-2014-v1.json";
 import { countryName } from "@/data";
 import { type Surname, type Place } from "@/data/surnames";
 import { ink, places, placeCodes } from "@/lib/statistics";
-import { type Comparison, comparisonInk } from "@/lib/surnameLookup";
+import { type Comparison, comparisonInk, method } from "@/lib/surnameLookup";
 import { useLang } from "@/lib/i18n";
 
 type Options = {
@@ -20,11 +20,23 @@ export function InteractiveGgplot({ active, log, bars, select, comparison }: Opt
   const { en, ui } = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const [error, setError] = useState(false);
+  const [layout, setLayout] = useState<"compact" | "codes" | "full">();
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || !comparison || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      const width = entry!.contentRect.width;
+      setLayout(width < 500 ? "compact" : width < 1020 ? "codes" : "full");
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [comparison]);
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
     let stale = false;
-    const compact = node.clientWidth < 500;
+    const compact = comparison && layout ? layout === "compact" : node.clientWidth < 500;
+    const showNames = layout === "full";
     let release: (() => void) | undefined;
     const format = new Intl.NumberFormat(en ? "en-US" : "es-CL").format;
     const axis = comparison ? comparison.rows.map((r) => r.source.place) : places;
@@ -50,10 +62,23 @@ export function InteractiveGgplot({ active, log, bars, select, comparison }: Opt
                 x: rows.map((_, i) => i + 1),
                 y,
                 marker: { color: isOther ? comparisonInk : ink.villarino },
-                customdata: rows.map(({ key }, i) => {
+                customdata: rows.map(({ key, source }, i) => {
                   const n = y[i];
                   if (n == null) return "";
-                  return (isOther ? key : "VILLARINO") + " <b>" + format(n) + "</b>";
+                  const prefix = source.kind === "estimate" ? "≈ " : "";
+                  const heading = isOther
+                    ? ""
+                    : labels[i] +
+                      " · " +
+                      source.year +
+                      "<br>" +
+                      method(source, en) +
+                      " · " +
+                      source.provider +
+                      "<br>";
+                  return (
+                    heading + (isOther ? key : "VILLARINO") + " <b>" + prefix + format(n) + "</b>"
+                  );
                 }),
                 hovertemplate: "%{customdata}<extra></extra>",
               };
@@ -115,7 +140,8 @@ export function InteractiveGgplot({ active, log, bars, select, comparison }: Opt
               tickvals: axis.map((_, i) => i + 1),
               ticktext: axis.map((p, i) =>
                 comparison
-                  ? (compact ? placeCodes[p] : labels[i]) + " · " + comparison.rows[i]!.source.year
+                  ? (showNames ? labels[i] : placeCodes[p]) +
+                    (compact ? "" : "<br>" + comparison.rows[i]!.source.year)
                   : placeCodes[p],
               ),
               range: [0.5, axis.length + 0.5],
@@ -155,7 +181,7 @@ export function InteractiveGgplot({ active, log, bars, select, comparison }: Opt
       stale = true;
       release?.();
     };
-  }, [active, log, bars, en, select, comparison]);
+  }, [active, log, bars, en, select, comparison, layout]);
   return error ? (
     <p role="status">
       {ui("Consulta la tabla de datos debajo del gráfico.", "See the data table below the chart.")}

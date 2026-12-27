@@ -9,6 +9,12 @@ import {
   compareName,
   comparisonInk,
   loadIndex,
+  sources,
+  coverageCount,
+  method,
+  provincialFile,
+  provinces,
+  sourceLink,
   spellings,
   type Comparison,
 } from "@/lib/surnameLookup";
@@ -24,7 +30,7 @@ export function SurnameExplorer({
   children: ReactNode;
   onStudy: (key: Surname) => void;
 }) {
-  const { ui } = useLang();
+  const { ui, t } = useLang();
   const [value, setValue] = useState("");
   const [result, setResult] = useState<Result>(null);
   const request = useRef(0);
@@ -53,8 +59,8 @@ export function SurnameExplorer({
       "Villarino is the reference. Choose a different surname to compare.",
     ),
     missing: ui(
-      "Sin coincidencias en estas tres tablas. Algunos apellidos poco frecuentes se omiten. Prueba con un solo apellido en alfabeto latino o con otra grafía.",
-      "No match in these three tables. Some rare surnames are omitted. Try one surname in Latin script or a different spelling.",
+      "Esta grafía no aparece en las fuentes seleccionadas. La cobertura varía por país. Prueba con un solo apellido o con otra grafía.",
+      "This spelling is missing from the selected sources. Coverage varies by country. Try a single surname or a different spelling.",
     ),
     error: ui(
       "No se pudieron cargar las tablas. Vuelve a intentarlo.",
@@ -69,17 +75,39 @@ export function SurnameExplorer({
       <div className="name-search">
         <div>
           <div className="eyebrow">
-            {fmt(spellings)} {ui("grafías · 3 países", "spellings · 3 countries")}
+            {fmt(spellings)} {ui("grafías · 10 países", "spellings · 10 countries")}
           </div>
           <h2 id="compare-heading">
             {ui("Tu apellido frente a Villarino", "Your surname vs. Villarino")}
           </h2>
           <p className="stat-note" id="search-scope">
             {ui(
-              "España (2025), Brasil (2022) y EE. UU. (2020). La búsqueda se realiza en este dispositivo.",
-              "Spain (2025), Brazil (2022) and the U.S. (2020). Your search stays on this device.",
+              "Hay datos censales de España, Brasil y EE. UU., subtotales de Argentina y estimaciones de 2014 para una selección de apellidos en Uruguay, México, Chile, Perú, Cuba y Filipinas.",
+              "Search census data for Spain, Brazil and the U.S., provincial subtotals for Argentina and selected 2014 estimates for Uruguay, Mexico, Chile, Peru, Cuba and the Philippines.",
             )}
           </p>
+          <details className="search-coverage">
+            <summary>
+              {ui("Ver países, años y cobertura", "See countries, years and coverage")}
+            </summary>
+            <p>
+              {ui(
+                "Cada cifra indica cuántas grafías se pueden buscar en ese país. Una misma grafía puede aparecer en varios países.",
+                "Each number shows how many spellings are searchable for that country. The same spelling can appear in several countries.",
+              )}
+            </p>
+            <ul>
+              {sources.map((source) => (
+                <li key={source.place}>
+                  <a href={source.url} target="_blank" rel="noreferrer">
+                    <Flag slug={source.place} />
+                    {t(countryName(source.place))} · {source.year} ↗
+                  </a>
+                  <strong>{fmt(coverageCount(source))}</strong>
+                </li>
+              ))}
+            </ul>
+          </details>
         </div>
         <form
           role="search"
@@ -105,7 +133,7 @@ export function SurnameExplorer({
                 if (!next) return reset();
                 request.current++;
                 setValue(next);
-                if (typeof result === "string") setResult(null);
+                setResult(null);
               }}
             />
             <button type="submit" disabled={!value.trim()}>
@@ -113,13 +141,16 @@ export function SurnameExplorer({
             </button>
           </div>
           <div className="lookup-examples">
-            {ui("Prueba", "Try")}
-            {["Muñoz", "Silva", "González"].map((name) => (
+            <span>{ui("Prueba", "Try")}</span>
+            {["García", "Pizarro", "Muñoz", "Silva", "González"].map((name) => (
               <button key={name} type="button" onClick={() => void search(name)}>
                 {name}
               </button>
             ))}
           </div>
+          <p className="local-notice">
+            {ui("La búsqueda se realiza en este dispositivo.", "Your search stays on this device.")}
+          </p>
         </form>
       </div>
       <div id="search-status" role="status" aria-live="polite">
@@ -145,11 +176,7 @@ export function SurnameExplorer({
                   reset();
                 }}
               >
-                {ui(
-                  "Comparar ambos en 11 países en 2014",
-                  "Compare both across 11 countries in 2014",
-                )}{" "}
-                →
+                {ui("Ver ambos en 2014 · 11 países", "See both in 2014 · 11 countries")} →
               </button>
             )}
           </div>
@@ -163,7 +190,8 @@ export function SurnameExplorer({
 }
 
 function NationalChart({ pair }: { pair: Comparison }) {
-  const { ui, t } = useLang();
+  const { ui, t, en } = useLang();
+  const matches = pair.rows.filter((row) => row.count !== null).length;
   const [log, setLog] = useState(true);
   const fmt = new Intl.NumberFormat(ui("es-CL", "en-US")).format;
   return (
@@ -171,7 +199,10 @@ function NationalChart({ pair }: { pair: Comparison }) {
       <div className="plot-header">
         <div>
           <div className="eyebrow">
-            {ui("Personas · Censos nacionales", "People · National censuses")}
+            {ui(
+              `Comparación en ${matches} de 10 países`,
+              `Both names in ${matches} of 10 countries`,
+            )}
           </div>
           <h3>
             <span style={{ color: ink.villarino }}>Villarino</span> vs.{" "}
@@ -189,8 +220,8 @@ function NationalChart({ pair }: { pair: Comparison }) {
       </div>
       <p className="stat-note">
         {ui(
-          "Compara las dos barras de cada país. Los años y los criterios varían entre países.",
-          "Compare the two bars within each country. Years and counting rules vary by country.",
+          "Compara las barras dentro de cada país. Argentina muestra un subtotal y ≈ indica una estimación. Una barra ausente significa que falta el dato.",
+          "Compare bars within each country. Argentina shows a subtotal and ≈ marks an estimate. A missing bar means the count is unavailable.",
         )}{" "}
         {log &&
           ui(
@@ -200,10 +231,10 @@ function NationalChart({ pair }: { pair: Comparison }) {
       </p>
       <InteractiveGgplot comparison={pair} bars log={log} />
       <div className="overflow-x-auto">
-        <table aria-label={ui("Personas por apellido y país", "People by surname and country")}>
+        <table aria-label={ui("Cifras por apellido y país", "Counts by surname and country")}>
           <thead>
             <tr>
-              <th scope="col">{ui("País y año", "Country and year")}</th>
+              <th scope="col">{ui("País y fuente", "Country and source")}</th>
               <th scope="col" style={{ color: ink.villarino }}>
                 Villarino
               </th>
@@ -221,14 +252,20 @@ function NationalChart({ pair }: { pair: Comparison }) {
                     {t(countryName(source.place))}
                   </span>
                   <small>
-                    <a href={source.url} target="_blank" rel="noreferrer">
-                      {source.provider} · {source.year} ↗
+                    {method(source, en)} · {source.year} ·{" "}
+                    <a href={sourceLink(source, key)} target="_blank" rel="noreferrer">
+                      {source.provider} ↗
                     </a>
                   </small>
                 </th>
-                <td>{fmt(reference)}</td>
                 <td>
-                  {count === null ? ui("Sin dato", "Not listed") : fmt(count)}
+                  {source.kind === "estimate" ? "≈ " : ""}
+                  {fmt(reference)}
+                </td>
+                <td>
+                  {count === null
+                    ? ui("Sin dato", "No data")
+                    : (source.kind === "estimate" ? "≈ " : "") + fmt(count)}
                   {count !== null && <small>{key}</small>}
                 </td>
               </tr>
@@ -238,18 +275,53 @@ function NationalChart({ pair }: { pair: Comparison }) {
       </div>
       <p className="stat-note">
         {ui(
-          "La tabla muestra la grafía de cada fuente. Si falta una barra, se desconoce cuántas personas llevan ese apellido en el país.",
-          "The table shows each source’s spelling. A missing bar means the count for that spelling is unknown.",
+          "La tabla muestra la grafía que se encontró en cada fuente. «Sin dato» puede deberse a la selección de apellidos, a otra grafía o a un umbral de publicación.",
+          "The table shows the spelling matched in each source. A gap can reflect the selection of surnames, a different spelling or a publication threshold.",
         )}
       </p>
       <a
         className="plot-jump"
-        download="villarino-comparison-v1.csv"
+        download="villarino-comparison-v2.csv"
         href={"data:text/csv;charset=utf-8," + encodeURIComponent(comparisonCsv(pair))}
       >
         <Download size={17} aria-hidden />
         {ui("Descargar comparación · CSV en inglés", "Download comparison · CSV")}
       </a>
+      <details className="argentina-detail">
+        <summary>
+          {ui(
+            "Argentina · ¿De dónde salen los 1.398 registros de Villarino?",
+            "Argentina · Where do the 1,398 Villarino records come from?",
+          )}
+        </summary>
+        <p>
+          {ui(
+            "En los registros de RENAPER de diciembre de 2021, Villarino aparece en ocho provincias y en la ciudad de Buenos Aires. La tabla omite recuentos pequeños. Algunos otros apellidos tienen más de una fila en la ciudad de Buenos Aires. El buscador suma las filas publicadas de cada grafía.",
+            "RENAPER reported Villarino in eight provinces and the city of Buenos Aires for December 2021. The file omits small counts. Some other surnames have multiple rows for the city of Buenos Aires. The search adds the published rows for each spelling.",
+          )}
+        </p>
+        <dl>
+          {Object.entries(provinces).map(([name, amount]) => (
+            <div key={name}>
+              <dt>{name === "Ciudad de Buenos Aires" ? ui(name, "City of Buenos Aires") : name}</dt>
+              <dd>{fmt(amount)}</dd>
+            </div>
+          ))}
+        </dl>
+        <p>
+          {ui(
+            "El subtotal de 2021 y la estimación de 1.691 de Forebears para 2014 se calcularon de formas distintas. La diferencia no permite inferir un descenso.",
+            "The 2021 subtotal and the 2014 Forebears estimate of 1,691 use different methods. The difference cannot establish a decline.",
+          )}
+        </p>
+        <a className="plot-jump" href={provincialFile} target="_blank" rel="noreferrer">
+          {ui(
+            "Archivo provincial de RENAPER · copia del CSV",
+            "RENAPER provincial file · archived CSV",
+          )}{" "}
+          ↗
+        </a>
+      </details>
       <details>
         <summary>{ui("Cómo se cuentan los apellidos", "How surnames are counted")}</summary>
         <p>
@@ -263,6 +335,15 @@ function NationalChart({ pair }: { pair: Comparison }) {
             "La tabla de EE. UU. incluye apellidos con al menos 100 apariciones en el censo. El ajuste de privacidad puede cambiar la cifra publicada. La búsqueda ignora las tildes y une las palabras en la tabla estadounidense. MUÑOZ y MUNOZ comparten una clave en Brasil y EE. UU.",
             "The U.S. table covers surnames recorded at least 100 times in the census. Privacy adjustments can change the published counts. Search drops vowel accents and joins words in the U.S. table. MUÑOZ and MUNOZ share a search key in Brazil and the U.S.",
           )}
+        </p>
+        <p>
+          {ui(
+            "Para Uruguay, México, Chile, Perú, Cuba y Filipinas se eligieron 200 grafías frecuentes por país y se añadieron las que faltaban del estudio original de cinco apellidos. Las estimaciones de Forebears corresponden a 2014. Cada selección cubre entre 203 y 204 grafías.",
+            "For Uruguay, Mexico, Chile, Peru, Cuba and the Philippines, the archive selected 200 common spellings per country and added any missing names from its original five-surname study. These 2014 Forebears estimates cover 203 to 204 spellings per country.",
+          )}{" "}
+          <a href="https://forebears.io/surnames/villarino" target="_blank" rel="noreferrer">
+            Villarino · Forebears ↗
+          </a>
         </p>
         <a
           className="plot-jump"

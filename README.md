@@ -12,9 +12,9 @@ Designed and curated by [Gonzalo Hernan Villarino Pizarro, PhD](https://gonzalov
 
 ## Compare a surname with Villarino
 
-[Search 372,032 spellings](https://los-villarino.lovable.app/estadisticas?lang=en#grafico) across the censuses of Spain (2025), Brazil (2022) and the United States (2020). Visitors can inspect a pair of bars for each country, check the source spelling and download their comparison as CSV. Search runs locally in the browser.
+[Search 444,623 spellings across ten countries](https://los-villarino.lovable.app/estadisticas?lang=en#grafico). The comparison combines three national censuses, provincial subtotals for Argentina and selected 2014 estimates for six countries. Visitors can inspect paired bars, check the coverage for each country and download their comparison as an English CSV. Search runs locally in the browser.
 
-The [national data notes](analysis/surname-search.md) explain how to reproduce the index and interpret a missing bar. The [Python builder](analysis/build_surname_index.py) verifies all three input files. The [TypeScript lookup](src/lib/surnameLookup.ts) handles country-specific matching, including Spain’s distinction between Muñoz and Munoz.
+The [data notes](analysis/surname-search.md) explain the different counting rules and missing values. A [Python builder](analysis/build_surname_extension.py) verifies the frozen inputs and generates a compressed index. The [TypeScript lookup](src/lib/surnameLookup.ts) handles country-specific matching, including Spain’s distinction between Muñoz and Munoz.
 
 ## Reproducible data analysis
 

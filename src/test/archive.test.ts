@@ -259,10 +259,21 @@ it("lists Gonzalo Pizarro once in Chile without changing the separate ranking", 
   expect(profilesByName("Gonzalo")).toHaveLength(5);
   expect(profilesFor("chile", "Gonzalo")).toHaveLength(2);
   expect(firstNames.find((n) => n.key === "gonzalo")?.count).toBe(3);
-  expect(documents.filter((doc) => doc.entry?.hash === id).map((doc) => doc.url)).toEqual([
+  const profileSources = [
     editor.url,
-  ]);
+    "https://hdl.handle.net/1813/38983",
+    "https://frankslab.wordpress.ncsu.edu/people/#:~:text=Gonzalo%20Villarino",
+    "https://jacob-lab.yale.edu/jacob-lab#:~:text=Gonzalo%20Villarino",
+  ];
+  expect(documents.filter((doc) => doc.entry?.hash === id).map((doc) => doc.url)).toEqual(
+    profileSources,
+  );
   const card = profilesFor("chile", "Pizarro")[0]!;
+  expect(card.links.map((link) => link.url)).toEqual([
+    ...profileSources,
+    "https://busch.salk.edu/people/#:~:text=Gonzalo%20Villarino",
+    "https://link.springer.com/article/10.1186/s42238-026-00533-6",
+  ]);
   expect(card.name + ", " + card.degree).toBe(editor.name);
   for (const lang of ["es", "en"] as const) {
     const bio = [card.over, ...card.text].map((v) => pick(v, lang)).join(" ");
@@ -271,7 +282,10 @@ it("lists Gonzalo Pizarro once in Chile without changing the separate ranking", 
       "Valparaíso",
       "Cornell",
       "North Carolina State University",
+      "Robert Franks",
       "Yale",
+      "Yannick Jacob",
+      "MCDB",
       "Salk Institute for Biological Studies",
     ])
       expect(bio).toContain(institution);

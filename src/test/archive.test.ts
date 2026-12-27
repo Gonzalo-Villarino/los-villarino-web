@@ -272,20 +272,24 @@ it("lists Gonzalo Pizarro once in Chile without changing the separate ranking", 
   expect(card.links.map((link) => link.url)).toEqual([
     ...profileSources,
     "https://busch.salk.edu/people/#:~:text=Gonzalo%20Villarino",
-    "https://link.springer.com/article/10.1186/s42238-026-00533-6",
+    "https://scholar.google.com/citations?user=gQGmMqwAAAAJ&hl=en",
   ]);
   expect(card.name + ", " + card.degree).toBe(editor.name);
   for (const lang of ["es", "en"] as const) {
     const bio = [card.over, ...card.text].map((v) => pick(v, lang)).join(" ");
-    expect(bio).not.toMatch(/vegetal|plant biologist/i);
+    expect(bio).not.toMatch(/vegetal|plant biologist|Franks|Jacob/i);
+    expect(card.links.slice(1).map((link) => pick(link.label, lang))).toEqual([
+      "Cornell",
+      "NCSU",
+      "Yale",
+      "Salk Institute",
+      "Google Scholar",
+    ]);
     for (const institution of [
       "Valparaíso",
       "Cornell",
       "North Carolina State University",
-      "Robert Franks",
       "Yale",
-      "Yannick Jacob",
-      "MCDB",
       "Salk Institute for Biological Studies",
     ])
       expect(bio).toContain(institution);

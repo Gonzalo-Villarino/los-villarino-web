@@ -3,7 +3,8 @@ import { frequency, surnameKeys, surnames, type Place, type Surname } from "@/da
 export const places = Object.keys(frequency.villarino) as Place[];
 export type StatsFilters = {
   surname?: Surname;
-  country?: Place | "world";
+  country?: Place | "world" | undefined;
+  china?: true | undefined;
   metric?: "rate" | undefined;
 };
 export function statsFilters(raw: Record<string, unknown>): StatsFilters {
@@ -12,12 +13,15 @@ export function statsFilters(raw: Record<string, unknown>): StatsFilters {
     out.surname = raw["surname"] as Surname;
   if (raw["country"] === "world" || places.includes(raw["country"] as Place))
     out.country = raw["country"] as Place | "world";
+  // Preserve existing deep links that explicitly selected China.
+  if (raw["china"] === true || out.country === "china") out.china = true;
   if (raw["metric"] === "rate") out.metric = "rate";
   return out;
 }
 
-export function byPlace(key: Surname, perMillion: boolean) {
+export function byPlace(key: Surname, perMillion: boolean, includeChina = false) {
   return places
+    .filter((place) => includeChina || place !== "china")
     .map((place) => {
       const [count, oneIn, rank] = frequency[key][place];
       return { place, count, oneIn, rank, value: perMillion ? 1_000_000 / oneIn : count };

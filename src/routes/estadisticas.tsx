@@ -33,7 +33,12 @@ function CountryIcon({ place }: { place: Place }) {
 
 function Statistics() {
   const { en, ui, t } = useLang();
-  const { surname = "villarino", country = "filipinas", metric } = Route.useSearch();
+  const {
+    surname = "villarino",
+    country = "filipinas",
+    metric,
+    china: includeChina = false,
+  } = Route.useSearch();
   const navigate = Route.useNavigate();
   const update = (delta: StatsFilters) =>
     void navigate({
@@ -46,8 +51,12 @@ function Statistics() {
   const rate = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format;
   const countryLabel = (p: Place) => (p === "china" ? "China" : t(countryName(p)));
   const title = surnames[surname].name;
+  const wangShare = new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: 1,
+  }).format(frequency.wang.china[0] / surnames.wang.people);
   const byRate = metric === "rate";
-  const rows = byPlace(surname, byRate);
+  const rows = byPlace(surname, byRate, includeChina);
   const comparison = bySurname(country);
   const selected = country === "world" ? undefined : frequency[surname][country];
   const extra = otherVillarinos.reduce((sum, row) => sum + row.count, 0);
@@ -107,9 +116,41 @@ function Statistics() {
       </div>
       <div className="stats-grid">
         <section className="stat-panel" aria-labelledby="by-country">
-          <h2 id="by-country">
-            {title} {ui("por país", "by country")}
-          </h2>
+          <div className="country-chart-heading">
+            <h2 id="by-country">
+              {title} {ui("por país", "by country")}
+            </h2>
+            <label className="china-option">
+              <input
+                type="checkbox"
+                checked={includeChina}
+                aria-controls="country-bars comparison-place"
+                aria-describedby="china-note"
+                onChange={(event) => {
+                  const checked = event.currentTarget.checked;
+                  update({
+                    china: checked ? true : undefined,
+                    ...(!checked && country === "china" ? { country: undefined } : {}),
+                  });
+                }}
+              />
+              {ui("Incluir China", "Include China")}
+            </label>
+          </div>
+          <p className="stat-note china-note" id="china-note">
+            <strong>{ui("¿Por qué incluir China?", "Why include China?")}</strong>{" "}
+            {ui(
+              "El gráfico compara Villarino con Wang, el apellido más común del mundo en 2014. Según ",
+              "The chart compares Villarino with Wang, the world’s most common surname in 2014. ",
+            )}
+            <a href={forebears("wang", en)} target="_blank" rel="noopener noreferrer">
+              Forebears
+            </a>
+            {ui(
+              `, el ${wangShare} de las personas de apellido Wang vivía en China.`,
+              ` estimates that ${wangShare} of people with the surname Wang lived in China.`,
+            )}
+          </p>
           <p className="stat-note">
             {ui(
               "Elige una barra para comparar los cinco apellidos en ese país.",
@@ -124,7 +165,7 @@ function Statistics() {
               {ui("Por millón de habitantes", "Per million residents")}
             </button>
           </div>
-          <div className="place-bars">
+          <div className="place-bars" id="country-bars">
             {rows.map(({ place, value, count, oneIn, rank }) => (
               <button
                 key={place}
@@ -157,17 +198,14 @@ function Statistics() {
               </button>
             ))}
           </div>
-          <p className="stat-note">
-            {byRate
-              ? ui(
-                  "Tasa aproximada por millón a partir de la frecuencia local publicada por Forebears.",
-                  "Approximate rate per million based on the local frequency reported by Forebears.",
-                )
-              : ui(
-                  "Se muestran los diez países del archivo y China, donde se concentra el apellido Wang.",
-                  "These are the ten archive countries plus China, home to most people named Wang.",
-                )}
-          </p>
+          {byRate && (
+            <p className="stat-note">
+              {ui(
+                "Tasa aproximada por millón a partir de la frecuencia local publicada por Forebears.",
+                "Approximate rate per million based on the local frequency reported by Forebears.",
+              )}
+            </p>
+          )}
         </section>
         <section className="stat-panel country-focus" aria-labelledby="compare-h">
           <h2 id="compare-h">{ui("Cinco apellidos", "Five surnames")}</h2>
@@ -178,6 +216,7 @@ function Statistics() {
               <CountryIcon place={country} />
             )}
             <select
+              id="comparison-place"
               value={country}
               aria-label={ui("Lugar de comparación", "Location to compare")}
               onChange={(e) => update({ country: e.target.value as Place | "world" })}
@@ -188,7 +227,7 @@ function Statistics() {
                   {countryLabel(slug)}
                 </option>
               ))}
-              <option value="china">China</option>
+              {includeChina && <option value="china">China</option>}
             </select>
           </div>
           <div className="place-insight" aria-live="polite" aria-atomic="true">

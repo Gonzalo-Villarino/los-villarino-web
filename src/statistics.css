@@ -135,6 +135,43 @@
 .measure button:hover {
   color: var(--teal);
 }
+.country-chart-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+}
+.china-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  font-size: 0.94rem;
+  font-weight: 550;
+  color: var(--teal);
+  cursor: pointer;
+}
+.stats .china-note {
+  border-left: 2px solid var(--teal);
+  padding-inline-start: 0.8rem;
+  margin-block: 0.7rem 1rem;
+  font-size: 0.875rem;
+}
+.china-note strong,
+.china-note a {
+  color: var(--teal);
+}
+.china-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.china-option input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
 .place-bars button {
   width: 100%;
   display: grid;

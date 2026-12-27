@@ -69,6 +69,27 @@ describe("Frozen Forebears snapshot", () => {
       }
     }
   });
+  it("defaults to the ten archive countries and rescales for optional China", () => {
+    for (const key of surnameKeys) {
+      for (const byRate of [false, true]) {
+        const archive = byPlace(key, byRate);
+        const expanded = byPlace(key, byRate, true);
+        expect(archive).toHaveLength(10);
+        expect(expanded).toHaveLength(11);
+        expect(expanded.filter((r) => r.place !== "china")).toEqual(archive);
+      }
+    }
+    expect(byPlace("wang", false, true)[0]?.place).toBe("china");
+    expect(byPlace("wang", false)[0]?.place).not.toBe("china");
+    expect(statsFilters({ china: true, metric: "rate", country: "peru" })).toEqual({
+      china: true,
+      metric: "rate",
+      country: "peru",
+    });
+    expect(statsFilters({ country: "china" })).toEqual({ country: "china", china: true });
+    expect(statsFilters({ china: false })).toEqual({});
+    expect(statsFilters({ china: "bad" })).toEqual({});
+  });
   it("sorts by distinct measures and validates shareable filters", () => {
     expect(byPlace("villarino", false)[6]?.place).toBe("uruguay");
     expect(byPlace("villarino", true)[1]?.place).toBe("uruguay");

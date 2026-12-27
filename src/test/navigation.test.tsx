@@ -19,6 +19,23 @@ describe.each([
   { query: "", label: "Inicio", back: "Cronología" },
   { query: "?lang=en", label: "Home", back: "Timeline" },
 ])("archive navigation in $label", ({ query, label, back }) => {
+  it("links directly to the suggestion form after Statistics in the current language", async () => {
+    const page = await renderAt("/estadisticas" + query);
+    const links = [...page.querySelectorAll("header nav a")];
+    expect(links.at(-2)?.textContent).toBe(query ? "Statistics" : "Estadísticas");
+    const suggestion = links.at(-1)!;
+    expect(suggestion.textContent).toBe(query ? "Suggest a Villarino" : "Sugiere un Villarino");
+    expect(suggestion.getAttribute("href")).toBe("/" + query + "#sugerir");
+    expect(page.querySelector("footer nav li:last-child a")?.getAttribute("href")).toBe(
+      "/" + query + "#sugerir",
+    );
+    const home = await renderAt("/" + query);
+    expect(home.querySelectorAll("#sugerir form.suggest-card")).toHaveLength(1);
+    expect(
+      home.querySelector('header nav a[href$="#sugerir"]')?.getAttribute("aria-current"),
+    ).toBeNull();
+  });
+
   it("requires a source and permission for private suggestions in both directories and on the homepage", async () => {
     for (const path of ["/", "/siglo-xxi", "/paises/espana"]) {
       const page = await renderAt(path + query);

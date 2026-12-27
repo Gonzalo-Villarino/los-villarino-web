@@ -378,7 +378,9 @@ export function Contribute() {
           </a>
         </p>
       </div>
-      <SuggestionForm />
+      <div id="sugerir" className="min-w-0" tabIndex={-1}>
+        <SuggestionForm />
+      </div>
     </section>
   );
 }

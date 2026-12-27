@@ -1263,7 +1263,7 @@ select {
   gap: 0.55rem;
   white-space: nowrap;
 }
-@media (max-width: 34rem), (min-width: 55rem) and (max-width: 68rem) {
+@media (max-width: 34rem), (min-width: 60rem) and (max-width: 76rem) {
   .archive-brand {
     display: none;
   }

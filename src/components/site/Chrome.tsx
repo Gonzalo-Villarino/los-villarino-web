@@ -10,7 +10,17 @@ const NAV = [
   { to: "/siglo-xxi", es: "Siglo XXI", en: "21st century" },
   { to: "/ciencia", es: "Ciencia", en: "Science" },
   { to: "/estadisticas", es: "Estadísticas", en: "Statistics" },
+  { to: "/", hash: "sugerir", es: "Sugiere un Villarino", en: "Suggest a Villarino" },
 ] as const;
+
+function navTarget(item: (typeof NAV)[number]) {
+  const anchored = "hash" in item;
+  return {
+    to: item.to,
+    ...(anchored ? { hash: item.hash } : {}),
+    activeOptions: { includeSearch: false, exact: anchored, includeHash: anchored },
+  };
+}
 
 function remember(lang: "es" | "en") {
   try {
@@ -101,14 +111,13 @@ export function Header() {
           </span>
           <span className="archive-brand">{ui("Archivo Villarino", "Villarino Archive")}</span>
         </Link>
-        <nav aria-label={ui("Secciones", "Sections")} className="hidden min-[880px]:block">
+        <nav aria-label={ui("Secciones", "Sections")} className="hidden min-[960px]:block">
           <ul className="flex items-center gap-1">
             {NAV.map((n) => (
               <li key={n.to}>
                 <Link
-                  to={n.to}
-                  activeOptions={{ includeSearch: false }}
-                  className="ui tap inline-flex items-center rounded-full px-3.5 text-[0.9rem] font-medium text-navy/80 transition-colors hover:text-teal data-[status=active]:text-navy data-[status=active]:underline data-[status=active]:decoration-persimmon data-[status=active]:decoration-2 data-[status=active]:underline-offset-[6px]"
+                  {...navTarget(n)}
+                  className="ui tap inline-flex items-center rounded-full whitespace-nowrap px-2.5 text-[0.9rem] xl:px-3.5 font-medium text-navy/80 transition-colors hover:text-teal data-[status=active]:text-navy data-[status=active]:underline data-[status=active]:decoration-persimmon data-[status=active]:decoration-2 data-[status=active]:underline-offset-[6px]"
                 >
                   {lang === "en" ? n.en : n.es}
                 </Link>
@@ -120,7 +129,7 @@ export function Header() {
           <LangSwitch />
           <button
             type="button"
-            className="ui tap -mr-2 inline-flex items-center justify-center rounded-full px-3 text-sm font-semibold min-[880px]:hidden"
+            className="ui tap -mr-2 inline-flex items-center justify-center rounded-full px-3 text-sm font-semibold min-[960px]:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
             onClick={() => setOpen((o) => !o)}
@@ -133,15 +142,14 @@ export function Header() {
         <nav
           id="menu-movil"
           aria-label={ui("Secciones", "Sections")}
-          className="border-t border-rule/70 bg-background min-[880px]:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule/70 bg-background min-[960px]:hidden"
         >
           <ul className="wrap py-3">
             {NAV.map((n) => (
               <li key={n.to} className="border-b border-rule/60 last:border-0">
                 <Link
-                  to={n.to}
+                  {...navTarget(n)}
                   onClick={() => setOpen(false)}
-                  activeOptions={{ includeSearch: false }}
                   className="flex min-h-[56px] items-center justify-between font-display text-2xl data-[status=active]:text-teal"
                 >
                   {lang === "en" ? n.en : n.es}
@@ -197,7 +205,7 @@ export function Footer() {
           <ul className="ui flex flex-wrap gap-x-6 text-sm font-medium">
             {NAV.map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className="tap inline-flex items-center hover:text-teal">
+                <Link {...navTarget(n)} className="tap inline-flex items-center hover:text-teal">
                   {lang === "en" ? n.en : n.es}
                 </Link>
               </li>

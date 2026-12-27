@@ -199,6 +199,14 @@ export function Footer() {
               <Github size={16} aria-hidden="true" />
               {ui("Ver en GitHub", "View on GitHub")}
             </a>
+            <Link
+              to="/"
+              hash="fuentes"
+              activeOptions={{ exact: true, includeHash: true }}
+              className="ui inline-flex min-h-[44px] items-center text-sm font-medium text-teal underline-offset-4 hover:underline"
+            >
+              {ui("Fuentes y privacidad", "Sources and privacy")}
+            </Link>
           </div>
         </div>
         <nav aria-label={ui("Pie de página", "Footer")}>

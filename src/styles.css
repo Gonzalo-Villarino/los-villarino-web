@@ -235,6 +235,46 @@
   }
 }
 
+/* Shared acknowledgement on the home page and in the document catalogue. */
+.source-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem clamp(1.5rem, 4vw, 4rem);
+  margin: 1.25rem 0 1.5rem;
+  padding: 1rem clamp(1rem, 2vw, 1.5rem) 0.45rem;
+  background: var(--teal-soft);
+  border-radius: 1.1rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.source-notes p {
+  margin-top: 0.35rem;
+  text-wrap: pretty;
+}
+.source-notes a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.source-notes .source-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.source-notes + .filters {
+  margin-top: 1.25rem;
+}
+@media (max-width: 760px) {
+  .source-notes {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
 /* ---------- Source links (pill-less, editorial) ---------- */
 .refs {
   display: flex;

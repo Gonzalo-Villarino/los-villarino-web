@@ -15,6 +15,7 @@ import { home } from "@/data";
 import { gallery } from "@/data/gallery";
 import { Rich } from "@/components/archive/Rich";
 import { useLang } from "@/lib/i18n";
+import { SourceNotes } from "@/components/archive/SourceNotes";
 export const Route = createFileRoute("/")({
   validateSearch: (raw: Record<string, unknown>): { slide?: number } => {
     const slide = Number(raw["slide"]);
@@ -54,6 +55,7 @@ function Index() {
       <Readers />
       <div id="fuentes" className="wrap chapter arch">
         <h2 className="head2">{t(home.sources.h2)}</h2>
+        <SourceNotes />
         <Rich nodes={home.sources.items} />
       </div>
     </>

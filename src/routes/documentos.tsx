@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowLeft, Search, Copy, Check } from "lucide-react";
 import { givenNameFilter } from "@/lib/profiles";
 import { useLang } from "@/lib/i18n";
+import { SourceNotes } from "@/components/archive/SourceNotes";
 import {
   documents,
   artwork,
@@ -67,6 +68,7 @@ function Documents() {
         {ui("Volver al inicio", "Back to home")}
       </Link>
       <h1 className="head2">{ui("Documentos", "Documents")}</h1>
+      <SourceNotes filtered={!country && norm(q) === "familysearch"} />
       <div className="filters ui">
         <label>
           <Search size={21} aria-hidden />

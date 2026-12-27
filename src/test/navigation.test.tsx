@@ -19,6 +19,42 @@ describe.each([
   { query: "", label: "Inicio", back: "Cronología" },
   { query: "?lang=en", label: "Home", back: "Timeline" },
 ])("archive navigation in $label", ({ query, label, back }) => {
+  it("credits FamilySearch visibly and links to the catalogue and the editor", async () => {
+    for (const path of ["/", "/documentos"]) {
+      const doc = await renderAt(path + query);
+      const note = doc.querySelector("main .source-notes")!;
+      expect(note.closest("details")).toBeNull();
+      expect(note.querySelector('a[href="https://www.familysearch.org/"]')).toBeTruthy();
+      expect(note.textContent).toContain(query ? "original records" : "documentos originales");
+      expect(note.textContent).toContain(
+        query ? "publicly available online" : "públicas disponibles en internet",
+      );
+      expect(note.textContent).toContain(query ? "family recollections" : "recuerdos familiares");
+      expect(note.textContent).toContain(query ? "permission" : "permiso");
+      expect(note.querySelector('a[href^="mailto:"]')).toBeTruthy();
+      expect(doc.querySelector('footer a[href$="#fuentes"]')?.getAttribute("href")).toBe(
+        "/" + query + "#fuentes",
+      );
+      const url = new URL(
+        note.querySelector('a[href*="q=FamilySearch"]')!.getAttribute("href")!,
+        "https://example.org",
+      );
+      expect(url.pathname).toBe("/documentos");
+      expect(url.searchParams.get("lang")).toBe(query ? "en" : null);
+      expect(url.searchParams.get("q")).toBe("FamilySearch");
+    }
+    const filtered = await renderAt("/documentos?q=FamilySearch" + (query ? "&lang=en" : ""));
+    expect(filtered.querySelector(".source-notes a[href*='q=FamilySearch']")).toBeNull();
+    const rows = [...filtered.querySelectorAll("article.document")];
+    expect(rows.length).toBeGreaterThanOrEqual(8);
+    expect(rows.every((row) => row.querySelector('a[href*="familysearch.org/"]'))).toBe(true);
+    for (const kind of query
+      ? ["Record index", "Record image", "Collaborative profile"]
+      : ["Índice de registro", "Imagen de registro", "Perfil colaborativo"]) {
+      expect(rows.some((row) => row.querySelector(".meta")?.textContent === kind)).toBe(true);
+    }
+  });
+
   it("links directly to the suggestion form after Statistics in the current language", async () => {
     const page = await renderAt("/estadisticas" + query);
     const links = [...page.querySelectorAll("header nav a")];

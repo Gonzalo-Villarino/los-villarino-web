@@ -19,6 +19,22 @@ describe.each([
   { query: "", label: "Inicio", back: "Cronología" },
   { query: "?lang=en", label: "Home", back: "Timeline" },
 ])("archive navigation in $label", ({ query, label, back }) => {
+  it("explains how to interpret country and worldwide profile counts", async () => {
+    for (const route of ["/paises/argentina", "/siglo-xxi"]) {
+      const page = await renderAt(route + query);
+      const section = page.querySelector("#find-person")!.parentElement!.parentElement!;
+      expect(section.querySelector("input")?.getAttribute("aria-describedby")).toBe(
+        "directory-scope",
+      );
+      expect(section.querySelector("#directory-scope")?.textContent).toContain(
+        query ? "how common the surname is" : "distribución real del apellido",
+      );
+      const count = page.querySelectorAll('article[id^="xxi-"]').length;
+      expect(count).toBeGreaterThanOrEqual(route === "/siglo-xxi" ? 391 : 80);
+      expect(section.querySelector('[role="status"]')?.textContent).toContain(String(count));
+    }
+  });
+
   it("renders real launch countries in the reader map before JavaScript loads", async () => {
     const page = await renderAt("/" + query);
     const map = page.querySelector("#visitas")!;

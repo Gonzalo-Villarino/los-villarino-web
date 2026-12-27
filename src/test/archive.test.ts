@@ -15,7 +15,7 @@ import { pick } from "@/lib/i18n";
 describe("Villarino archive", () => {
   it("presents sourced profiles across ten countries", () => {
     expect(new Set(home.siglo.profiles.map((p) => p.id)).size).toBe(home.siglo.profiles.length);
-    expect(home.siglo.profiles.length).toBeGreaterThanOrEqual(151);
+    expect(home.siglo.profiles.length).toBeGreaterThanOrEqual(391);
     for (const { slug } of COUNTRIES) {
       expect(world.countries[slug].d).toBeTruthy();
       expect(countryData[slug].blocks.length).toBeGreaterThan(0);
@@ -143,7 +143,7 @@ it("finds names across countries and keeps the source for each country with its 
   }
 });
 
-it("distinguishes the Chilean entries from similar names in Argentina and Chile", () => {
+it("distinguishes the Chilean entries from similar names in Argentina and Cuba", () => {
   for (const query of ["Henríquez", "Henriquez Villarino"]) {
     expect(profilesFor("chile", query).map((p) => p.name)).toEqual([
       "Cristóbal Henríquez Villarino",
@@ -157,7 +157,7 @@ it("distinguishes the Chilean entries from similar names in Argentina and Chile"
       profilesByName(query)
         .map(({ slug }) => slug)
         .sort(),
-    ).toEqual(["argentina", "chile"]);
+    ).toEqual(["argentina", "argentina", "chile", "cuba"]);
     expect(profilesFor("chile", query)[0]?.name).toBe("René Sebastián Henríquez Villarino");
   }
   expect(profilesFor("chile", "macarena")).toHaveLength(2);
@@ -171,7 +171,7 @@ it("distinguishes the Chilean entries from similar names in Argentina and Chile"
 
 it("links each Philippine profile to a searchable name and its own source record", () => {
   const group = profilesFor("filipinas");
-  expect(group.length).toBeGreaterThanOrEqual(36);
+  expect(group.length).toBeGreaterThanOrEqual(100);
   expect(new Set(group.map((p) => p.name)).size).toBe(group.length);
   for (const profile of group) {
     const name = pick(profile.name, "en");
@@ -202,11 +202,16 @@ it("keeps country searches separate and distinguishes namesakes", () => {
   expect(profilesFor("peru", "liliana").length).toBe(1);
   expect(profilesFor("argentina", "javiera")).toHaveLength(0);
   expect(profilesFor("chile", "hernan herreria")).toHaveLength(1);
-  expect(profilesFor("argentina", "sebastian")).toHaveLength(1);
+  expect(profilesFor("argentina", "sebastian").map((p) => p.name)).toEqual([
+    "Sebastián Horacio Villarino",
+    "Sebastian Javier Villarino",
+  ]);
 });
 it("keeps public profiles and the offline family edition separate", () => {
   const txt = JSON.stringify(home.siglo);
-  expect(txt).not.toMatch(/posesiones|herencia|legales.cooperativa|data-key|inheritance|23andMe/i);
+  expect(txt).not.toMatch(
+    /posesiones|\bherencia|legales\.cooperativa|data-key|inheritance|23andMe/i,
+  );
   expect(artwork["lago-villarino"]?.url).toContain("Lago_Villarino");
 });
 
@@ -219,11 +224,23 @@ it("keeps the photograph separate from the earlier satellite view", () => {
 
 it("finds profiles across countries even when the ranking has no entry", () => {
   expect(firstNames.some((row) => row.key === "javiera")).toBe(false);
-  for (const q of ["javiera", "JAVIERA Villarino", "Villarino, Javiera", "  Javi  "]) {
+  for (const q of ["javiera", "JAVIERA Villarino", "Villarino, Javiera"]) {
     expect(profilesByName(q).map(({ slug, profile }) => [slug, profile.id])).toEqual([
       ["chile", "xxi-chile-javiera"],
     ]);
   }
+  // A partial query may also match Javier. An exact given name still isolates Javiera.
+  expect(
+    profilesByName("  Javi  ")
+      .map(({ profile }) => profile.id)
+      .sort(),
+  ).toEqual([
+    "xxi-argentina-javier-villarino",
+    "xxi-argentina-sebastian-javier-villarino",
+    "xxi-chile-javiera",
+    "xxi-espana-javier-calvo-villarino",
+    "xxi-mexico-javier-villarino",
+  ]);
   expect(profilesByName("gonzalo").filter((x) => x.slug === "argentina")).toHaveLength(2);
   expect(profilesByName("hernan herreria")[0]?.profile.id).toBe("xxi-chile-hernan");
   expect(profilesByName("Las Torres Patagonia")).toHaveLength(0);

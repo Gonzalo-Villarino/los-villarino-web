@@ -34,6 +34,7 @@ export function PeopleSearch({
         <Search size={20} aria-hidden />
         <input
           id="find-person"
+          aria-describedby="directory-scope"
           type="search"
           autoComplete="off"
           value={query}
@@ -58,16 +59,19 @@ export function PeopleSearch({
         )}
       </div>
       <p role="status">
-        {!local && !query ? (
-          ui(
-            total + " fichas en diez países. Una persona puede aparecer en varios países.",
-            total +
-              " entries across ten countries. A person may appear under more than one country.",
-          )
-        ) : (
-          <>
-            {shown} {ui("de", "of")} {total} {ui("fichas del siglo XXI", "21st-century entries")}
-          </>
+        {query.trim()
+          ? ui(`${shown} de ${total} fichas del archivo`, `${shown} of ${total} archive entries`)
+          : local
+            ? ui(`${total} fichas en el archivo`, `${total} entries in the archive`)
+            : ui(
+                `${total} fichas en diez países. Una persona puede aparecer en varios países.`,
+                `${total} entries across ten countries. A person may appear under more than one country.`,
+              )}
+      </p>
+      <p id="directory-scope">
+        {ui(
+          "Las fichas representan una selección de personas documentadas hasta la fecha. Su número refleja el avance de la investigación en cada país y no la distribución real del apellido.",
+          "These entries feature a selection of people documented so far. The number of profiles reflects how much research has been done in each country. It does not measure how common the surname is there.",
         )}
       </p>
     </div>
@@ -121,8 +125,8 @@ export function PhilippinesScope() {
         Forebears
       </a>
       {ui(
-        ` estimó que ${estimate} personas llevaban el apellido Villarino en Filipinas. Las ${philippinesCount} historias del siglo XXI incluyen apellidos con guion, como Toting-Villarino. Se conserva la forma del nombre que figura en cada fuente.`,
-        ` estimated that ${estimate} people in the Philippines bore the surname Villarino. The ${philippinesCount} stories from the 21st century include hyphenated surnames such as Toting-Villarino. Names follow the spelling in each source.`,
+        ` estimó que ${estimate} personas llevaban el apellido Villarino en Filipinas. Las ${philippinesCount} historias del siglo XXI incluyen apellidos con guion, como Toting-Villarino. Algunas fichas se basan en resultados de exámenes profesionales. Aprobar un examen no indica si la persona ejerce hoy esa profesión.`,
+        ` estimated that ${estimate} people in the Philippines bore the surname Villarino. The ${philippinesCount} stories from the 21st century include hyphenated surnames such as Toting-Villarino. Some entries document a professional exam the person passed. The results do not indicate whether the person currently works in that field.`,
       )}
     </p>
   );

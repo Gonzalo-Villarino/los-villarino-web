@@ -121,8 +121,8 @@ export function PhilippinesScope() {
         Forebears
       </a>
       {ui(
-        ` estimó que ${estimate} personas llevaban el apellido Villarino en Filipinas. El directorio reúne ${philippinesCount} historias del siglo XXI documentadas en fuentes públicas. La selección sigue abierta a nuevos aportes.`,
-        ` estimated that ${estimate} people in the Philippines bore the surname Villarino. The directory features ${philippinesCount} individual stories from the 21st century documented in public sources. New contributions are welcome.`,
+        ` estimó que ${estimate} personas llevaban el apellido Villarino en Filipinas. Las ${philippinesCount} historias del siglo XXI incluyen apellidos con guion, como Toting-Villarino. Se conserva la forma del nombre que figura en cada fuente.`,
+        ` estimated that ${estimate} people in the Philippines bore the surname Villarino. The ${philippinesCount} stories from the 21st century include hyphenated surnames such as Toting-Villarino. Names follow the spelling in each source.`,
       )}
     </p>
   );
@@ -137,8 +137,8 @@ export function DirectoryInfo({ slug }: { slug?: CountrySlug | undefined }) {
       ) : (
         <p>
           {ui(
-            "El directorio crece con cada fuente. Cualquier historia documentada tiene cabida, desde una obra de teatro local hasta una tesis. La ausencia de un nombre solo indica que falta su ficha.",
-            "The directory grows with each source. Any documented story can belong here, from a local play to a thesis. A missing name simply means an entry has yet to be added.",
+            "Villarino puede ser el primer o el segundo apellido, o formar parte de un apellido compuesto. Cualquier historia documentada tiene cabida, desde una obra de teatro local hasta una tesis. Si falta un nombre, se puede sugerir una ficha.",
+            "Villarino can be a first or second surname or part of a compound surname. Any documented story can belong here, from a local play to a thesis. If a name is missing, you can suggest an entry.",
           )}
         </p>
       )}

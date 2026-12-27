@@ -86,6 +86,7 @@ export interface ProfileT {
   id: string;
   over: Bi;
   name: Bi;
+  knownAs?: string;
   degree?: string;
   text: Bi[];
   links: { label: Bi; url: string }[];

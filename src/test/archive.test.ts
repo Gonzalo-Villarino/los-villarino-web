@@ -15,7 +15,7 @@ import { pick } from "@/lib/i18n";
 describe("Villarino archive", () => {
   it("presents sourced profiles across ten countries", () => {
     expect(new Set(home.siglo.profiles.map((p) => p.id)).size).toBe(home.siglo.profiles.length);
-    expect(home.siglo.profiles.length).toBeGreaterThanOrEqual(99);
+    expect(home.siglo.profiles.length).toBeGreaterThanOrEqual(151);
     for (const { slug } of COUNTRIES) {
       expect(world.countries[slug].d).toBeTruthy();
       expect(countryData[slug].blocks.length).toBeGreaterThan(0);
@@ -98,13 +98,84 @@ it("matches the dated worldwide highlights to the published country estimates", 
   expect(2026 - Number(home.records[2]!.year)).toBe(705);
 });
 
+it("finds second surnames and hyphenated names with or without accents and punctuation", () => {
+  for (const query of ["Saavedra", "Villarino Saavedra"]) {
+    expect(
+      profilesByName(query)
+        .map((m) => m.profile.id)
+        .sort(),
+    ).toEqual(["xxi-chile-nicolas-saavedra", "xxi-espana-barbara-saavedra"]);
+  }
+  for (const [slug, query, fullName] of [
+    ["chile", "nicolas saavedra villarino", "Nicolás Andrés Saavedra Villarino"],
+    ["espana", "barbara saavedra", "Bárbara Saavedra Villarino"],
+    ["filipinas", "Toting Villarino", "Cheryl Toting-Villarino"],
+    ["eeuu", "garcia-villarino miguel", "Miguel García-Villarino"],
+  ] as const) {
+    const found = profilesFor(slug, query);
+    expect(found.map((p) => p.name)).toEqual([fullName]);
+    expect(profilesByName(query).map((m) => m.profile.name)).toEqual([fullName]);
+    expect(documents.filter((d) => d.entry?.hash === found[0]?.id).map((d) => d.url)).toEqual(
+      found[0]!.links.map((l) => l.url),
+    );
+  }
+});
+
+it("finds names across countries and keeps the source for each country with its own profile", () => {
+  for (const [query, id] of [
+    ["Eraso Villarino", "xxi-argentina-ema-eraso"],
+    ["Andres Villarino Cabrera", "xxi-uruguay-andres-cabrera"],
+    ["Liz Alvarado", "xxi-peru-liz-alvarado"],
+    ["Inti Meza", "xxi-mexico-inti-meza"],
+    ["Inocencio de Pina", "xxi-brasil-matheus-pina"],
+    ["Giron Villarino", "xxi-cuba-iracema-giron"],
+    ["Alberto Saez", "xxi-espana-alberto-saez"],
+    ["Nicolas Francisco", "xxi-eeuu-nicolas-francisco"],
+    ["Rofe", "xxi-filipinas-rofe"],
+  ] as const) {
+    const matches = profilesByName(query);
+    expect(matches.map((m) => m.profile.id)).toEqual([id]);
+    const { slug, profile } = matches[0]!;
+    expect(profilesFor(slug, query)).toContain(profile);
+    expect(
+      documents.filter((d) => d.entry?.hash === id && d.entry.slug === slug).map((d) => d.url),
+    ).toEqual(profile.links.map((l) => l.url));
+  }
+});
+
+it("distinguishes the Chilean entries from similar names in Argentina and Chile", () => {
+  for (const query of ["Henríquez", "Henriquez Villarino"]) {
+    expect(profilesFor("chile", query).map((p) => p.name)).toEqual([
+      "Cristóbal Henríquez Villarino",
+      "Macarena Henríquez Villarino",
+      "María Paz Henríquez Villarino",
+      "René Sebastián Henríquez Villarino",
+    ]);
+  }
+  for (const query of ["Sebastián", "Sebastian Villarino"]) {
+    expect(
+      profilesByName(query)
+        .map(({ slug }) => slug)
+        .sort(),
+    ).toEqual(["argentina", "chile"]);
+    expect(profilesFor("chile", query)[0]?.name).toBe("René Sebastián Henríquez Villarino");
+  }
+  expect(profilesFor("chile", "macarena")).toHaveLength(2);
+  expect(
+    profilesByName("Elvira")
+      .map(({ slug }) => slug)
+      .sort(),
+  ).toEqual(["argentina", "chile"]);
+  expect(profilesByName("elvira garcia")[0]?.profile.name).toBe("Elvira Villarino García");
+});
+
 it("links each Philippine profile to a searchable name and its own source record", () => {
   const group = profilesFor("filipinas");
   expect(group.length).toBeGreaterThanOrEqual(36);
   expect(new Set(group.map((p) => p.name)).size).toBe(group.length);
   for (const profile of group) {
     const name = pick(profile.name, "en");
-    expect(name).toMatch(/ Villarino(?: Jr\.)?$/);
+    expect(name).toMatch(/[ -]Villarino(?: Jr\.)?$/);
     expect(profilesByName(name).some((match) => match.profile.id === profile.id)).toBe(true);
     expect(documents.find((d) => d.entry?.hash === profile.id)).toMatchObject({
       country: "Filipinas",

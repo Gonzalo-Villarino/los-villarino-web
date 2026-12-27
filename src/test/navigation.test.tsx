@@ -46,6 +46,12 @@ describe.each([
   it("explains the limits of shared surnames directly below the homepage tagline", async () => {
     const page = await renderAt("/" + query);
     const note = page.querySelector(".intro .slogan + .surname-note");
+    const surnameOrder = query ? "first or second surname" : "primer o segundo apellido";
+    expect(note?.textContent).toContain(surnameOrder);
+    expect(page.querySelector("#aportar")?.textContent).toContain(surnameOrder);
+    expect(page.querySelector("#aportar")?.textContent).toContain(
+      query ? "records document the connection" : "documentos que acreditan el vínculo",
+    );
     expect(note?.textContent).toContain(
       query
         ? "Sharing the Villarino surname does not necessarily imply a genealogical relationship or a common family origin."
@@ -104,7 +110,9 @@ describe.each([
     const match = cases[1]!.textContent;
     expect(match).toContain(query ? "thousands of years ago" : "hace miles de años");
     expect(match).toContain(
-      query ? "can’t establish a recent family relationship" : "no demuestra un parentesco reciente",
+      query
+        ? "can’t establish a recent family relationship"
+        : "no demuestra un parentesco reciente",
     );
     expect(example.querySelector('a[href*="bcn.cl/leychile/"][href$="21334"]')).toBeTruthy();
     expect(example.querySelector('a[href*="medlineplus.gov/"]')).toBeTruthy();

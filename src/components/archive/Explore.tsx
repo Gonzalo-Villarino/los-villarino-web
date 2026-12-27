@@ -26,8 +26,8 @@ export function Hero() {
         </p>
         <p className="surname-note">
           {ui(
-            "Este archivo explora la historia de un apellido. Compartir el apellido Villarino no implica necesariamente un parentesco genealógico ni un origen familiar común.",
-            "This archive explores the history of a surname. Sharing the Villarino surname does not necessarily imply a genealogical relationship or a common family origin.",
+            "El archivo incluye a quienes llevan Villarino como primer o segundo apellido. Compartir el apellido Villarino no implica necesariamente un parentesco genealógico ni un origen familiar común.",
+            "The archive includes people who have Villarino as their first or second surname. Sharing the Villarino surname does not necessarily imply a genealogical relationship or a common family origin.",
           )}
         </p>
         <div className="actions">
@@ -356,9 +356,15 @@ export function Contribute() {
       <div>
         <div className="eyebrow">{ui("Aportes al archivo", "Contributions to the archive")}</div>
         <h2 className="display" id="contribution-title">
-          {ui("¿Falta un nombre o una historia?", "Is a name or story missing?")}
+          {ui("¿Quién forma parte del Archivo Villarino?", "Who belongs in the Villarino Archive?")}
         </h2>
         <p>
+          {ui(
+            "El archivo reúne historias de personas que llevan Villarino como primer o segundo apellido, sin importar su nacionalidad ni dónde vivan. Los árboles familiares también pueden incluir a descendientes que ya no llevan el apellido cuando hay documentos que acreditan el vínculo.",
+            "The archive welcomes stories of people who have Villarino as a first or second surname, wherever they live and whatever their nationality. Family trees can also include descendants who no longer carry the surname when records document the connection.",
+          )}
+        </p>
+        <p className="ui">
           {ui(
             "Para proponer una entrada o corregir un dato, basta con enviar por correo el nombre, el país y, si se conoce, un enlace a una fuente pública.",
             "To suggest an entry or correct a detail, email the name, the country and a link to a public source if available.",

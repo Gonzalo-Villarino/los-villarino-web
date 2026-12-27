@@ -42,7 +42,7 @@ function Documents() {
   const acceptsName = givenNameFilter(q);
   const filtered = documents
     .filter((d) => {
-      if (d.category[0] === "Siglo XXI" && !acceptsName(t(d.title))) return false;
+      if (d.category[0] === "Siglo XXI" && !acceptsName(t(d.title), d.entry?.hash)) return false;
       const c = slugFromSpanishName(d.country);
       const text = norm(
         ["Villarino", d.year, d.country, c && countryName(c), d.title, d.category, d.cite].join(

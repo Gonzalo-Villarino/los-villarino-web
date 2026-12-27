@@ -11,12 +11,11 @@ export type Slide = {
   caption: Bi;
   credit: Bi;
   source: string;
-  file: string;
   photo?: string;
   fit?: boolean;
   portrait?: boolean;
   license?: { name: string; url: string };
-};
+} & ({ file: string; record?: never } | { record: "merced1789" | "naga1928"; file?: never });
 
 // A stop shares its image and destination with the original six place buttons.
 export const gallery: Slide[] = (items as (Slide | { stop: CountrySlug })[]).map((item) => {

@@ -1,3 +1,4 @@
+import { RecordLink } from "./RecordLink";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -32,7 +33,7 @@ export function PlaceStories({ initialSlide = 1 }: { initialSlide?: number }) {
   const selected = gallery[index]!;
   const file = selected.file;
   const art = selected.photo ? artwork[selected.photo] : undefined;
-  const size = imageSizes[file];
+  const size = file ? imageSizes[file] : undefined;
   const alt = art ? t(art.title) : t(selected.name) + " · " + t(selected.caption);
   const rotating = playing && visible && !reading;
 
@@ -63,9 +64,12 @@ export function PlaceStories({ initialSlide = 1 }: { initialSlide?: number }) {
   useEffect(() => {
     if (!rotating) return;
     // Fetch just the next image while the current caption is being read.
-    const next = new Image();
-    next.referrerPolicy = "no-referrer";
-    next.src = imageUrl(gallery[(index + 1) % gallery.length]!.file);
+    const nextFile = gallery[(index + 1) % gallery.length]!.file;
+    if (nextFile) {
+      const next = new Image();
+      next.referrerPolicy = "no-referrer";
+      next.src = imageUrl(nextFile);
+    }
     // A cached image can finish before React attaches its load listener.
     const image = frame.current;
     let timer: number;
@@ -81,6 +85,7 @@ export function PlaceStories({ initialSlide = 1 }: { initialSlide?: number }) {
   }, [index, rotating, failed]);
 
   function enlarge() {
+    if (!file) return;
     setPlaying(false);
     if (selected.photo) openImage(selected.photo);
     else
@@ -192,7 +197,14 @@ export function PlaceStories({ initialSlide = 1 }: { initialSlide?: number }) {
                 if (Math.abs(delta) > Math.max(55, Math.abs(dy))) advance(delta < 0 ? 1 : -1);
               }}
             >
-              {failed === file ? (
+              {file === undefined ? (
+                <RecordLink
+                  id={selected.record}
+                  url={selected.source}
+                  slide
+                  onReading={setReading}
+                />
+              ) : failed === file ? (
                 <a
                   className="place-frame place-unavailable ui"
                   href={selected.source}

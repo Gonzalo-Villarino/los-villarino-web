@@ -1,8 +1,9 @@
+import { RecordLink } from "./RecordLink";
 import { SuggestionForm } from "./SuggestionForm";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Compass, Mail, Maximize2, Search, Shuffle } from "lucide-react";
-import { COUNTRIES, home, documents, world, imageUrl, PAINTING_URL, countryName } from "@/data";
+import { COUNTRIES, home, documents, world, PAINTING_URL, countryName } from "@/data";
 import { editor } from "@/data/editor";
 import type { CountrySlug } from "@/data/types";
 import { useLang } from "@/lib/i18n";
@@ -326,21 +327,10 @@ export function Discovery() {
             </Link>
           </div>
         </div>
-        <button
-          className="sample"
-          onClick={() => openImage("partida")}
-          aria-label={ui("Ver la partida de matrimonio de 1789", "Open the 1789 marriage record")}
-        >
-          <img
-            src={imageUrl("partida.png")}
-            alt={ui(
-              "Partida de matrimonio de Pablo Villarino, 1789",
-              "Pablo Villarino’s marriage record, 1789",
-            )}
-            loading="lazy"
-          />
-          <span className="ui">Buenos Aires, 1789 ↗</span>
-        </button>
+        <RecordLink
+          id="merced1789"
+          url="https://www.familysearch.org/ark:/61903/3:1:939D-VB9V-JZ"
+        />
       </div>
     </section>
   );

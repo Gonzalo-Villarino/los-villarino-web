@@ -132,7 +132,11 @@ function Documents() {
               </h2>
               <p>{t(r.cite)}</p>
               <div className="refs">
-                <SmartLink l={{ url: r.url }}>{ui("Abrir fuente", "Open source")}</SmartLink>
+                <SmartLink l={{ url: r.url }}>
+                  {r.url.includes("familysearch.org/")
+                    ? ui("Ver en FamilySearch", "View on FamilySearch")
+                    : ui("Abrir fuente", "Open source")}
+                </SmartLink>
                 <button
                   className="copy"
                   onClick={async () => {

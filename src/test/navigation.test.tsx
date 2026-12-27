@@ -19,6 +19,40 @@ describe.each([
   { query: "", label: "Inicio", back: "Cronología" },
   { query: "?lang=en", label: "Home", back: "Timeline" },
 ])("archive navigation in $label", ({ query, label, back }) => {
+  it("keeps the two original FamilySearch destinations without embedding copies", async () => {
+    for (const [slide, slug, ark] of [
+      [18, "filipinas", "1:1:FN85-D7T"],
+      [30, "argentina", "3:1:939D-VB9V-JZ"],
+    ] as const) {
+      const url = "https://www.familysearch.org/ark:/61903/" + ark;
+      const item = gallery[slide - 1]!;
+      expect(item.source).toBe(url);
+      expect(item.file).toBeUndefined();
+      const pages = [
+        "/?slide=" + slide + (query ? "&lang=en" : ""),
+        "/paises/" + slug + query,
+        "/documentos" + query,
+        ...(slug === "argentina" ? ["/paises/chile" + query] : []),
+      ];
+      for (const path of pages) {
+        const page = await renderAt(path);
+        const selector = path.startsWith("/?")
+          ? ".place-stage a.record-link"
+          : path.startsWith("/paises")
+            ? "a.record-link"
+            : "article.document a";
+        expect(page.querySelector(selector + '[href="' + url + '"]')?.textContent).toContain(
+          "FamilySearch",
+        );
+        expect(
+          page.querySelector(
+            'img[src*="familysearch.org"], img[src$="/partida.png"], img[src$="/cebu.jpg"]',
+          ),
+        ).toBeNull();
+      }
+    }
+  });
+
   it("credits FamilySearch visibly and links to the catalogue and the editor", async () => {
     for (const path of ["/", "/documentos"]) {
       const doc = await renderAt(path + query);

@@ -388,7 +388,10 @@ it("distinguishes an inferred upstream branch from the three typed sites", () =>
 
 it("gives all ten countries five distinct sourced slides, one per round", () => {
   expect(gallery).toHaveLength(50);
-  expect(new Set(gallery.map((s) => s.file)).size).toBe(50);
+  const pictures = gallery.filter((slide) => slide.file);
+  expect(pictures).toHaveLength(48);
+  expect(new Set(pictures.map((s) => s.file)).size).toBe(48);
+  expect(gallery.filter((s) => s.record).map((s) => s.record)).toEqual(["naga1928", "merced1789"]);
   expect(gallery[0]?.photo).not.toBe("lago-villarino");
   for (let i = 0; i < gallery.length; i += 10) {
     expect(new Set(gallery.slice(i, i + 10).map((s) => s.slug))).toEqual(
@@ -401,7 +404,7 @@ it("gives all ten countries five distinct sourced slides, one per round", () => 
   expect(String(javiera.caption)).toContain("Javiera Villarino");
   for (const item of gallery) {
     expect(item.source).toMatch(/^https:\/\//);
-    if (!item.file.startsWith("https://")) expect(hostedImages).toContain(item.file);
+    if (item.file && !item.file.startsWith("https://")) expect(hostedImages).toContain(item.file);
     if (item.license) expect(item.license.url).toContain("https://creativecommons.org/licenses/");
     for (const field of [item.caption, item.line, item.name, item.credit]) {
       for (const lang of ["es", "en"] as const)

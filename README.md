@@ -6,7 +6,7 @@
 
 What can a surname reveal about a family? In a Galician will from 1175, *Villarino* names a place. In a document from 1275, it appears in a person's name. Can either record tell a modern Villarino who their ancestors were?
 
-This bilingual web application lets readers inspect the evidence themselves. It brings together **465 entries in a source index, 391 contemporary profiles and a 50-image gallery** across ten countries. A separate science section explores one paternal line.
+This bilingual web application lets readers inspect the evidence themselves. It brings together **465 entries in a source index, 391 contemporary profiles and a 50-slide gallery with 48 images and two direct record links** across ten countries. A separate science section explores one paternal line.
 
 Designed and curated by [Gonzalo Hernan Villarino Pizarro, PhD](https://gonzalovillarino.com/). He led the research, interaction design and scientific interpretation, with AI-assisted development using Lovable and Codex.
 

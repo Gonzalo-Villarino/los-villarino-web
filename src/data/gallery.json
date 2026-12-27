@@ -231,10 +231,8 @@
     ],
     "caption": "Naga · 1928",
     "credit": "FamilySearch",
-    "file": "cebu.jpg",
     "source": "https://www.familysearch.org/ark:/61903/1:1:FN85-D7T",
-    "photo": "cebu",
-    "fit": true
+    "record": "naga1928"
   },
   {
     "slug": "uruguay",
@@ -429,10 +427,8 @@
     ],
     "caption": "La Merced · 1789",
     "credit": "FamilySearch",
-    "file": "partida.png",
     "source": "https://www.familysearch.org/ark:/61903/3:1:939D-VB9V-JZ",
-    "photo": "partida",
-    "fit": true
+    "record": "merced1789"
   },
   {
     "slug": "espana",

@@ -159,7 +159,7 @@ export function DirectoryInfo({ slug }: { slug?: CountrySlug | undefined }) {
 function ProfilePhoto({ id }: { id: string }) {
   const { t, ui } = useLang();
   const portrait = portraitFor(id);
-  if (!portrait) return null;
+  if (!portrait?.file) return null;
   return (
     <a
       className="profile-photo"

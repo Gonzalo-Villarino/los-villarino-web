@@ -17,8 +17,8 @@ export function SourceNotes({ filtered = false }: { filtered?: boolean }) {
         <strong>{ui("Fuentes genealógicas", "Genealogical sources")}</strong>
         <p>
           {ui(
-            "El archivo utiliza imágenes de documentos, índices y perfiles colaborativos de ",
-            "The archive uses record images, indexes and collaborative profiles from ",
+            "El archivo enlaza a documentos originales, índices y perfiles colaborativos de ",
+            "The archive links to original records, indexes and collaborative profiles on ",
           )}
           <a href="https://www.familysearch.org/" target="_blank" rel="noreferrer">
             FamilySearch

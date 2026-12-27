@@ -1,3 +1,4 @@
+import { RecordLink } from "./RecordLink";
 import { Fragment, createElement, useState, type ReactNode } from "react";
 import type { RElem, RNode } from "@/data/types";
 import { useLang } from "@/lib/i18n";
@@ -90,6 +91,10 @@ export function Rich({ nodes, override }: { nodes: RNode[]; override?: Override 
             {kids}
           </SmartLink>
         );
+      case "record":
+        return (n.key === "merced1789" || n.key === "naga1928") && n.l?.url ? (
+          <RecordLink key={i} id={n.key} url={n.l.url} />
+        ) : null;
       case "picture":
         return n.key ? <Plate key={i} artKey={n.key} /> : null;
       case "node":
